@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sultana Traders — Wholesale &amp; Retail Grocery Supply | Singapore</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">ST</span>
+        <span class="brand-text">Sultana Traders</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#hero">Home</a>
+        <a href="#categories">Products (16)</a>
+        <a href="#featured">Featured</a>
+        <a href="#contact">Contact &amp; Hours</a>
+      </nav>
+
+      <div class="header-actions">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search SKU or product..."
+          aria-label="Search SKU or product"
+        />
+        <button type="button" class="btn-outline" id="cartBtn">
+          Cart (<span id="cartCount">0</span>)
+        </button>
+        <button type="button" class="btn-primary" id="portalBtn">
+          Portal Login
+        </button>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section id="hero" class="hero">
+      <div class="container hero-inner">
+        <h1>Singapore’s Trusted Hub for Wholesale &amp; Retail Grocery Supply</h1>
+        <p>
+          Supplying premium spices, rice, flour, fresh &amp; frozen meats, and specialty ethnic staples
+          across Indian, Middle-Eastern, and Thai culinary categories with cold-chain integrity.
+        </p>
+        <div class="hero-ctas">
+          <a href="#categories" class="btn-primary">Browse 16 Categories</a>
+          <button type="button" class="btn-secondary" id="heroPortalBtn">
+            Track an Order / Portal Login
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Search & Filter Strip -->
+    <section class="filter-strip">
+      <div class="container filter-inner">
+        <div class="pill-group" role="group" aria-label="Storage Type Filter">
+          <button type="button" class="pill active" data-storage="all">All</button>
+          <button type="button" class="pill" data-storage="ambient">Ambient</button>
+          <button type="button" class="pill" data-storage="chilled">Chilled</button>
+          <button type="button" class="pill" data-storage="frozen">Frozen</button>
+        </div>
+        <label class="stock-toggle">
+          <input type="checkbox" id="inStockOnly" />
+          <span>In Stock Only</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 16 Product Categories Grid -->
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our 16 Product Categories</h2>
+          <p>Click any category to filter the featured catalog below.</p>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Featured / Low-Stock Restock Highlights -->
+    <section id="featured" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured &amp; Live Stock Highlights</h2>
+          <p id="filterSummary">Showing all sample items (ready to connect to Cloudflare D1).</p>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Trust & Business Strip -->
+    <section class="section trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-card">
+          <h3>B2B Wholesale Supply</h3>
+          <p>Flexible bulk carton volumes and recurring restocking for restaurants and minimarts.</p>
+        </div>
+        <div class="trust-card">
+          <h3>Cold-Chain Handling</h3>
+          <p>Dedicated ambient, chilled, and frozen zones for fresh cooked foods and meats.</p>
+        </div>
+        <div class="trust-card">
+          <h3>24/7 Digital Tracking</h3>
+          <p>Track orders from Placed → Packing → Shipped → Out for Delivery → Delivered.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Sultana Traders</h4>
+        <p>Blk 35 Telok Blangah Rise, #01-297<br />Singapore 090035</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>
+          Tel: <a href="tel:62730394">62730394</a><br />
+          Fax: 62787473<br />
+          Email: <a href="mailto:sales@sultanatraders.com">sales@sultanatraders.com</a>
+        </p>
+      </div>
+      <div>
+        <h4>Operating Hours</h4>
+        <p>
+          Mon – Fri: 9:00 am – 6:00 pm<br />
+          Sat: 9:00 am – 1:00 pm<br />
+          Sun &amp; PH: Closed
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#" id="footerPortalLink">Portal Login</a></li>
+          <li><a href="#featured">Live Stock Catalog</a></li>
+          <li><a href="#categories">16 Categories</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Sultana Traders. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Portal Login Modal -->
+  <div class="modal-backdrop" id="portalModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="portalTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      <h3 id="portalTitle">Sultana Traders SCM Portal</h3>
+      <p class="modal-sub">Sign in as a Customer, Supplier, or Staff Admin.</p>
+      <form id="portalLoginForm">
+        <label>
+          Role
+          <select id="loginRole">
+            <option value="customer">Customer (Order Tracking &amp; Invoices)</option>
+            <option value="supplier">Supplier (Purchase Orders &amp; Lead Times)</option>
+            <option value="admin">Admin Staff (Inventory &amp; FEFO Batches)</option>
+          </select>
+        </label>
+        <label>
+          Email
+          <input type="email" id="loginEmail" required placeholder="you@company.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn-primary btn-full">Sign In</button>
+      </form>
+      <p class="modal-note" id="loginMessage"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
