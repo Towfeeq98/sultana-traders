@@ -404,7 +404,7 @@ body[data-role="admin"] [data-admin-only="true"] {
   color: var(--muted);
 }
 
-/* Categories (Auto-Columns Compact Pills Left ~25% + Sticky Details Table Right ~75%) */
+/* Categories (Auto-Columns Compact Pills Left 30%, min 90px + Sticky Details Table Right 70%) */
 .section-header-row {
   display: flex;
   justify-content: space-between;
@@ -455,38 +455,38 @@ body[data-role="admin"] [data-admin-only="true"] {
 
 .catalog-layout {
   display: grid;
-  grid-template-columns: minmax(130px, 25%) minmax(0, 75%);
-  gap: 0.9rem;
+  grid-template-columns: minmax(90px, 30%) minmax(0, 70%);
+  gap: 1rem;
   align-items: start;
 }
 
-/* Auto-wrapping compact pills inside the 25% column */
+/* Auto-wrapping compact pills inside the 30% column (min 90px) */
 .categories-grid {
-  --pill-w: 50px;
+  --pill-w: 76px;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.45rem;
   align-content: flex-start;
-  min-width: 0;
+  min-width: 90px;
 }
 
 .category-pill {
   width: var(--pill-w);
   min-width: 0;
-  height: 30px;
-  padding: 0 0.25rem;
+  height: 34px;
+  padding: 0 0.45rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--primary-dark);
   font-family: inherit;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.15rem;
+  gap: 0.28rem;
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
@@ -508,8 +508,8 @@ body[data-role="admin"] [data-admin-only="true"] {
 }
 
 .category-pill-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 999px;
   flex: 0 0 auto;
   background: var(--accent);
@@ -544,7 +544,7 @@ body[data-role="admin"] [data-admin-only="true"] {
 .badge-chilled { background: var(--chilled-bg); color: var(--chilled-text); }
 .badge-frozen { background: var(--frozen-bg); color: var(--frozen-text); }
 
-/* Sticky Details Card on the Right (~75% width) */
+/* Sticky Details Card on the Right (~70% width) */
 .details-card {
   position: sticky;
   top: 88px;
@@ -762,11 +762,11 @@ body[data-role="admin"] [data-admin-only="true"] {
 /* Responsive: keep table on the right across tablet & mobile, shrink pills */
 @media (max-width: 1024px) {
   .catalog-layout {
-    grid-template-columns: minmax(112px, 25%) minmax(0, 75%);
-    gap: 0.65rem;
+    grid-template-columns: minmax(90px, 30%) minmax(0, 70%);
+    gap: 0.7rem;
   }
   .categories-grid {
-    --pill-w: 44px;
+    --pill-w: 64px;
   }
   .details-card {
     position: static;
@@ -786,17 +786,17 @@ body[data-role="admin"] [data-admin-only="true"] {
     padding: 0 0.65rem;
   }
   .catalog-layout {
-    grid-template-columns: minmax(86px, 25%) minmax(0, 75%);
-    gap: 0.45rem;
+    grid-template-columns: minmax(90px, 30%) minmax(0, 70%);
+    gap: 0.5rem;
   }
   .categories-grid {
-    --pill-w: 36px;
-    gap: 0.25rem;
+    --pill-w: 54px;
+    gap: 0.3rem;
   }
   .category-pill {
-    height: 26px;
-    font-size: 0.65rem;
-    padding: 0 0.15rem;
+    height: 30px;
+    font-size: 0.72rem;
+    padding: 0 0.25rem;
   }
   .details-card {
     padding: 0.75rem;
