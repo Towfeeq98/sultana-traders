@@ -7,20 +7,18 @@
 }
 
 :root {
-  /* Green Theme Palette (Buttons & Highlights) */
-  --bg: #f6f9f6; /* Soft Herb Cream */
-  --surface: #ffffff; /* Pure White */
-  --surface-alt: #ecf3ed; /* Soft Sage Tint */
-  --text: #1c2820; /* Deep Forest Charcoal */
-  --muted: #4b5d50; /* Muted Sage Gray */
-  --primary: #14532d; /* Deep Emerald Green */
-  --primary-dark: #0a2e1a; /* Dark Forest Green */
-  --accent: #16a34a; /* Vibrant Green (Buttons & Highlights) */
-  --accent-hover: #15803d; /* Rich Green Hover */
-  --herb: #15803d; /* Curry Leaf / Emerald Green */
-  --border: #d1e0d5; /* Soft Green Border */
+  --bg: #f6f9f6;
+  --surface: #ffffff;
+  --surface-alt: #ecf3ed;
+  --text: #1c2820;
+  --muted: #4b5d50;
+  --primary: #14532d;
+  --primary-dark: #0a2e1a;
+  --accent: #16a34a;
+  --accent-hover: #15803d;
+  --herb: #15803d;
+  --border: #d1e0d5;
 
-  /* Storage Badges */
   --ambient-bg: #eef2ea;
   --ambient-text: #45523b;
   --chilled-bg: #dcfce7;
@@ -406,7 +404,7 @@ body[data-role="admin"] [data-admin-only="true"] {
   color: var(--muted);
 }
 
-/* Categories (2x8 Compact Grid Left ~25% + Sticky Details Table Right ~75%) */
+/* Categories (Auto-Columns Compact Pills Left ~25% + Sticky Details Table Right ~75%) */
 .section-header-row {
   display: flex;
   justify-content: space-between;
@@ -457,70 +455,86 @@ body[data-role="admin"] [data-admin-only="true"] {
 
 .catalog-layout {
   display: grid;
-  grid-template-columns: minmax(250px, 25%) minmax(0, 75%);
-  gap: 1rem;
+  grid-template-columns: minmax(130px, 25%) minmax(0, 75%);
+  gap: 0.9rem;
   align-items: start;
 }
 
-/* 2-Column Compact Grid (2x8 for 16 Categories, ~25% width) */
+/* Auto-wrapping compact pills inside the 25% column */
 .categories-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.42rem;
-}
-
-.category-card {
-  width: 100%;
-  text-align: left;
-  font-family: inherit;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 0.48rem 0.55rem;
+  --pill-w: 50px;
   display: flex;
-  flex-direction: column;
-  gap: 0.16rem;
-  cursor: pointer;
-  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-content: flex-start;
+  min-width: 0;
 }
 
-.category-card:hover {
+.category-pill {
+  width: var(--pill-w);
+  min-width: 0;
+  height: 30px;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.category-pill:hover {
   border-color: var(--accent);
   background: #f0fdf4;
   transform: translateY(-1px);
-  box-shadow: 0 3px 10px rgba(22, 163, 74, 0.12);
 }
 
-.category-card.active {
+.category-pill.active {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
-  box-shadow: 0 5px 14px rgba(22, 163, 74, 0.22);
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.22);
 }
 
-.category-card.active h3,
-.category-card.active .category-num,
-.category-card.active .category-meta {
-  color: #ffffff;
+.category-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  background: var(--accent);
 }
 
-.category-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.25rem;
+.category-pill[data-storage="chilled"] .category-pill-dot {
+  background: #15803d;
 }
 
-.category-num {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--accent);
+.category-pill[data-storage="frozen"] .category-pill-dot {
+  background: #0284c7;
+}
+
+.category-pill[data-storage="ambient"] .category-pill-dot {
+  background: #657557;
+}
+
+.category-pill.active .category-pill-dot {
+  background: #ffffff;
 }
 
 .badge {
-  padding: 0.08rem 0.36rem;
+  padding: 0.12rem 0.48rem;
   border-radius: 999px;
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   font-weight: 600;
   text-transform: uppercase;
   white-space: nowrap;
@@ -529,18 +543,6 @@ body[data-role="admin"] [data-admin-only="true"] {
 .badge-ambient { background: var(--ambient-bg); color: var(--ambient-text); }
 .badge-chilled { background: var(--chilled-bg); color: var(--chilled-text); }
 .badge-frozen { background: var(--frozen-bg); color: var(--frozen-text); }
-
-.category-card h3 {
-  font-size: 0.76rem;
-  color: var(--primary-dark);
-  line-height: 1.18;
-  word-break: break-word;
-}
-
-.category-meta {
-  font-size: 0.66rem;
-  color: var(--muted);
-}
 
 /* Sticky Details Card on the Right (~75% width) */
 .details-card {
@@ -599,7 +601,7 @@ body[data-role="admin"] [data-admin-only="true"] {
 /* Scrollable Table (Rows & Columns) */
 .details-table-wrap {
   flex: 1 1 auto;
-  min-height: 240px;
+  min-height: 260px;
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -609,7 +611,7 @@ body[data-role="admin"] [data-admin-only="true"] {
 
 .details-table {
   width: 100%;
-  min-width: 780px;
+  min-width: 720px;
   border-collapse: collapse;
   font-size: 0.86rem;
 }
@@ -632,6 +634,7 @@ body[data-role="admin"] [data-admin-only="true"] {
   border-bottom: 1px solid var(--border);
   vertical-align: top;
   background: var(--surface);
+  color: var(--text);
 }
 
 .details-table tbody tr:nth-child(even) td {
@@ -664,13 +667,13 @@ body[data-role="admin"] [data-admin-only="true"] {
 }
 
 .col-packing {
-  min-width: 150px;
+  min-width: 130px;
   color: var(--text);
   white-space: nowrap;
 }
 
 .col-remarks {
-  min-width: 200px;
+  min-width: 180px;
   color: var(--muted);
 }
 
@@ -756,20 +759,19 @@ body[data-role="admin"] [data-admin-only="true"] {
   text-align: center;
 }
 
-/* Responsive */
-@media (max-width: 1120px) {
-  .catalog-layout {
-    grid-template-columns: minmax(260px, 32%) minmax(0, 68%);
-  }
-}
-
+/* Responsive: keep table on the right across tablet & mobile, shrink pills */
 @media (max-width: 1024px) {
   .catalog-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(112px, 25%) minmax(0, 75%);
+    gap: 0.65rem;
+  }
+  .categories-grid {
+    --pill-w: 44px;
   }
   .details-card {
     position: static;
     max-height: 540px;
+    padding: 1rem;
   }
   .about-grid {
     grid-template-columns: 1fr;
@@ -780,6 +782,28 @@ body[data-role="admin"] [data-admin-only="true"] {
 }
 
 @media (max-width: 768px) {
+  .catalog-container {
+    padding: 0 0.65rem;
+  }
+  .catalog-layout {
+    grid-template-columns: minmax(86px, 25%) minmax(0, 75%);
+    gap: 0.45rem;
+  }
+  .categories-grid {
+    --pill-w: 36px;
+    gap: 0.25rem;
+  }
+  .category-pill {
+    height: 26px;
+    font-size: 0.65rem;
+    padding: 0 0.15rem;
+  }
+  .details-card {
+    padding: 0.75rem;
+  }
+  .details-card h3 {
+    font-size: 1.05rem;
+  }
   .main-nav {
     display: none;
     position: absolute;

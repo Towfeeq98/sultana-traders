@@ -15,7 +15,6 @@
   const mainNav = document.getElementById("mainNav");
   const storagePills = document.querySelectorAll(".pill-group .pill[data-storage]");
 
-  // Sticky right details table card elements
   const detailBadge = document.getElementById("detailBadge");
   const detailItemCount = document.getElementById("detailItemCount");
   const detailTitle = document.getElementById("detailTitle");
@@ -31,6 +30,16 @@
       .replace(/'/g, "&#39;");
   }
 
+  function getCategoryItems(cat) {
+    if (!cat) return [];
+    const raw = Array.isArray(cat.items)
+      ? cat.items
+      : Array.isArray(cat.products)
+      ? cat.products
+      : [];
+    return raw.filter((item) => item && item.active !== false && item.active !== 0);
+  }
+
   function getFilteredCategories() {
     const q = searchQuery.trim().toLowerCase();
     return allCategories.filter((cat) => {
@@ -43,10 +52,11 @@
 
       const nameMatch = String(cat.name || "").toLowerCase().includes(q);
       const descMatch = String(cat.desc || cat.description || "").toLowerCase().includes(q);
-      const itemMatch = Array.isArray(cat.items) && cat.items.some((item) =>
-        String(item.product || item.product_name || "").toLowerCase().includes(q) ||
+      const items = getCategoryItems(cat);
+      const itemMatch = items.some((item) =>
+        String(item.product || item.product_name || item.name || "").toLowerCase().includes(q) ||
         String(item.sku || "").toLowerCase().includes(q) ||
-        String(item.packing || "").toLowerCase().includes(q) ||
+        String(item.packing || item.unit_label || "").toLowerCase().includes(q) ||
         String(item.remarks || "").toLowerCase().includes(q)
       );
       return nameMatch || descMatch || itemMatch;
@@ -76,13 +86,13 @@
     });
   }
 
-  function renderDetailsCard(cat) {
+  function renderDetailsCard(cat, errorMessage = "") {
     if (!cat) {
       if (detailTitle) detailTitle.textContent = "No Category Selected";
-      if (detailDesc) detailDesc.textContent = "Adjust your search or storage filter to view items.";
+      if (detailDesc) detailDesc.textContent = errorMessage || "Adjust your search or storage filter to view items.";
       if (detailItemCount) detailItemCount.textContent = "0 items";
       if (detailTableBody) {
-        detailTableBody.innerHTML = `<tr><td colspan="5">No matching products.</td></tr>`;
+        detailTableBody.innerHTML = `<tr><td colspan="5">${escapeHtml(errorMessage || "No matching products.")}</td></tr>`;
       }
       return;
     }
@@ -99,9 +109,7 @@
       detailDesc.textContent = cat.desc || cat.description || "";
     }
 
-    const items = Array.isArray(cat.items)
-      ? cat.items.filter((item) => item.active !== false)
-      : [];
+    const items = getCategoryItems(cat);
 
     if (detailItemCount) {
       detailItemCount.textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
@@ -113,13 +121,14 @@
       } else {
         detailTableBody.innerHTML = items
           .map((item, idx) => {
-            const name = item.product || item.product_name || "Unnamed item";
+            const num = item.s_no ?? idx + 1;
+            const name = item.product || item.product_name || item.name || "Unnamed item";
             const sku = item.sku || "—";
-            const packing = item.packing || "—";
+            const packing = item.packing || item.unit_label || "—";
             const remarks = item.remarks || "—";
             return `
               <tr>
-                <td class="col-num">${escapeHtml(String(idx + 1))}</td>
+                <td class="col-num">${escapeHtml(String(num))}</td>
                 <td class="col-sku">${escapeHtml(sku)}</td>
                 <td class="col-product">${escapeHtml(name)}</td>
                 <td class="col-packing">${escapeHtml(packing)}</td>
@@ -146,7 +155,7 @@
 
     if (categoryCountText) {
       categoryCountText.textContent = filtered.length
-        ? `Showing ${filtered.length} of ${allCategories.length} categories (2×8 grid, ~25% width). Click any card to update the table on the right.`
+        ? `Showing ${filtered.length} of ${allCategories.length} categories (auto-column pills, 25% width). Click any pill to load its table.`
         : "No categories or products match your current filter.";
     }
 
@@ -164,31 +173,27 @@
       .map((cat) => {
         const num = String(cat.id).padStart(2, "0");
         const storage = String(cat.storage || "ambient").toLowerCase();
-        const itemCount = Array.isArray(cat.items)
-          ? cat.items.filter((item) => item.active !== false).length
-          : 0;
+        const itemCount = getCategoryItems(cat).length;
         const isActive = Number(cat.id) === Number(selectedCategoryId) ? " active" : "";
         return `
           <button
             type="button"
-            class="category-card${isActive}"
+            class="category-pill${isActive}"
             data-cat-id="${escapeHtml(cat.id)}"
-            aria-label="Show details for ${escapeHtml(cat.name)}"
+            data-storage="${escapeHtml(storage)}"
+            title="${escapeHtml(`${num}. ${cat.name} (${storage}, ${itemCount} items)`)}"
+            aria-label="${escapeHtml(`${num}. ${cat.name}`)}"
           >
-            <div class="category-top">
-              <span class="category-num">${escapeHtml(num)}</span>
-              <span class="badge badge-${escapeHtml(storage)}">${escapeHtml(storage)}</span>
-            </div>
-            <h3>${escapeHtml(cat.name)}</h3>
-            <span class="category-meta">${escapeHtml(String(itemCount))} ${itemCount === 1 ? "item" : "items"}</span>
+            <span class="category-pill-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(num)}</span>
           </button>
         `;
       })
       .join("");
 
-    categoriesGrid.querySelectorAll("[data-cat-id]").forEach((card) => {
-      card.addEventListener("click", () => {
-        const id = Number(card.getAttribute("data-cat-id"));
+    categoriesGrid.querySelectorAll("[data-cat-id]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const id = Number(pill.getAttribute("data-cat-id"));
         selectCategory(id);
       });
     });
@@ -197,7 +202,6 @@
     renderDetailsCard(activeCat);
   }
 
-  // Event listeners
   storagePills.forEach((pill) => {
     pill.addEventListener("click", () => {
       storagePills.forEach((p) => p.classList.remove("active"));
@@ -236,14 +240,28 @@
     });
   }
 
-  // Load catalog from products.json
-  fetch("products.json")
+  fetch("products.json", { cache: "no-store" })
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
     })
     .then((data) => {
-      allCategories = Array.isArray(data.categories) ? data.categories : [];
+      const rawCats = Array.isArray(data)
+        ? data
+        : Array.isArray(data.categories)
+        ? data.categories
+        : [];
+      const flatProducts = Array.isArray(data.products) ? data.products : null;
+
+      allCategories = rawCats.map((cat) => {
+        if (Array.isArray(cat.items) || Array.isArray(cat.products)) return cat;
+        if (flatProducts) {
+          const matched = flatProducts.filter((p) => String(p.category_id) === String(cat.id));
+          return { ...cat, items: matched };
+        }
+        return { ...cat, items: [] };
+      });
+
       if (allCategories.length && selectedCategoryId === null) {
         selectedCategoryId = allCategories[0].id;
       }
@@ -252,8 +270,8 @@
     })
     .catch((err) => {
       console.error("Failed to load products.json:", err);
-      if (categoryCountText) {
-        categoryCountText.textContent = "Unable to load product catalog. Make sure products.json is in the same folder as index.html.";
-      }
+      const msg = "Could not load products.json — check that products.json exists next to index.html and is valid JSON.";
+      if (categoryCountText) categoryCountText.textContent = msg;
+      renderDetailsCard(null, msg);
     });
 })();
