@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sultana Traders — Wholesale &amp; Retail Provisions Since 1968 | Singapore</title>
   <link rel="icon" type="image/png" href="images/stlogo_favicon.png" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <!-- Sticky Header -->
@@ -33,8 +33,8 @@
           type="search"
           id="searchInput"
           class="search-input"
-          placeholder="Search category or item..."
-          aria-label="Search category or item"
+          placeholder="Search category, SKU or item..."
+          aria-label="Search category, SKU or item"
         />
         <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
           ☰
@@ -126,9 +126,10 @@
           <div class="header-controls">
             <div class="pill-group" role="group" aria-label="Filter categories by storage type">
               <button type="button" class="pill active" data-storage="all">All</button>
-              <button type="button" class="pill" data-storage="ambient">Ambient</button>
-              <button type="button" class="pill" data-storage="chilled">Chilled</button>
-              <button type="button" class="pill" data-storage="frozen">Frozen</button>
+              <button type="button" class="pill" data-storage="AMB">Ambient (AMB)</button>
+              <button type="button" class="pill" data-storage="BRN">Branded (BRN)</button>
+              <button type="button" class="pill" data-storage="CHL">Chilled (CHL)</button>
+              <button type="button" class="pill" data-storage="FRZ">Frozen (FRZ)</button>
             </div>
             <button type="button" class="btn-primary edit-btn admin-only" data-admin-only="true" id="addCategoryBtn">
               + Add Category
@@ -142,7 +143,7 @@
           <aside id="detailsCard" class="details-card" aria-live="polite">
             <div class="details-header">
               <div class="details-title-group">
-                <span id="detailBadge" class="badge badge-frozen">frozen</span>
+                <span id="detailBadge" class="badge badge-frozen">FRZ</span>
                 <h3 id="detailTitle">Select a Category</h3>
               </div>
               <span id="detailItemCount" class="details-count">0 items</span>
@@ -160,7 +161,10 @@
                   <tr>
                     <th scope="col">#</th>
                     <th scope="col">SKU</th>
+                    <th scope="col">Category</th>
                     <th scope="col">Product</th>
+                    <th scope="col">Brand</th>
+                    <th scope="col">Storage</th>
                     <th scope="col">Packing</th>
                     <th scope="col">Remarks</th>
                   </tr>
@@ -222,6 +226,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>
