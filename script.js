@@ -15,12 +15,12 @@
   const mainNav = document.getElementById("mainNav");
   const storagePills = document.querySelectorAll(".pill-group .pill[data-storage]");
 
-  // Sticky right details card elements
+  // Sticky right details table card elements
   const detailBadge = document.getElementById("detailBadge");
   const detailItemCount = document.getElementById("detailItemCount");
   const detailTitle = document.getElementById("detailTitle");
   const detailDesc = document.getElementById("detailDesc");
-  const detailItems = document.getElementById("detailItems");
+  const detailTableBody = document.getElementById("detailTableBody");
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -46,6 +46,7 @@
       const itemMatch = Array.isArray(cat.items) && cat.items.some((item) =>
         String(item.product || item.product_name || "").toLowerCase().includes(q) ||
         String(item.sku || "").toLowerCase().includes(q) ||
+        String(item.packing || "").toLowerCase().includes(q) ||
         String(item.remarks || "").toLowerCase().includes(q)
       );
       return nameMatch || descMatch || itemMatch;
@@ -80,7 +81,9 @@
       if (detailTitle) detailTitle.textContent = "No Category Selected";
       if (detailDesc) detailDesc.textContent = "Adjust your search or storage filter to view items.";
       if (detailItemCount) detailItemCount.textContent = "0 items";
-      if (detailItems) detailItems.innerHTML = "";
+      if (detailTableBody) {
+        detailTableBody.innerHTML = `<tr><td colspan="5">No matching products.</td></tr>`;
+      }
       return;
     }
 
@@ -104,22 +107,24 @@
       detailItemCount.textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
     }
 
-    if (detailItems) {
+    if (detailTableBody) {
       if (!items.length) {
-        detailItems.innerHTML = `<div class="details-item-row"><span>No products listed in this category yet.</span></div>`;
+        detailTableBody.innerHTML = `<tr><td colspan="5">No products listed in this category yet.</td></tr>`;
       } else {
-        detailItems.innerHTML = items
-          .map((item) => {
+        detailTableBody.innerHTML = items
+          .map((item, idx) => {
             const name = item.product || item.product_name || "Unnamed item";
-            const meta = [item.packing, item.remarks].filter(Boolean).join(" · ");
+            const sku = item.sku || "—";
+            const packing = item.packing || "—";
+            const remarks = item.remarks || "—";
             return `
-              <div class="details-item-row">
-                <div>
-                  <strong>${escapeHtml(name)}</strong>
-                  ${item.sku ? `<div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(item.sku)}</div>` : ""}
-                </div>
-                <span style="font-size:0.8rem;color:var(--muted);white-space:nowrap;margin-left:0.65rem;">${escapeHtml(meta)}</span>
-              </div>
+              <tr>
+                <td class="col-num">${escapeHtml(String(idx + 1))}</td>
+                <td class="col-sku">${escapeHtml(sku)}</td>
+                <td class="col-product">${escapeHtml(name)}</td>
+                <td class="col-packing">${escapeHtml(packing)}</td>
+                <td class="col-remarks">${escapeHtml(remarks)}</td>
+              </tr>
             `;
           })
           .join("");
@@ -141,7 +146,7 @@
 
     if (categoryCountText) {
       categoryCountText.textContent = filtered.length
-        ? `Showing ${filtered.length} of ${allCategories.length} categories in the 2×8 grid. Click any card to update the details on the right.`
+        ? `Showing ${filtered.length} of ${allCategories.length} categories (2×8 grid, ~25% width). Click any card to update the table on the right.`
         : "No categories or products match your current filter.";
     }
 
