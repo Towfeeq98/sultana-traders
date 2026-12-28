@@ -15,7 +15,7 @@
   const mainNav = document.getElementById("mainNav");
   const storagePills = document.querySelectorAll(".pill-group .pill[data-storage]");
 
-  // Slide-out drawer elements
+  // Left slide-out drawer elements
   const modalBackdrop = document.getElementById("categoryModal");
   const modalClose = document.getElementById("modalClose");
   const modalBadge = document.getElementById("modalBadge");
@@ -80,7 +80,7 @@
 
     if (categoryCountText) {
       categoryCountText.textContent = filtered.length
-        ? `Showing ${filtered.length} of ${allCategories.length} categories. Select any category pill to open its full product details drawer.`
+        ? `Showing ${filtered.length} of ${allCategories.length} categories. Select any category card to view its full product details on the left.`
         : "No categories or products match your current filter.";
     }
 
@@ -93,27 +93,31 @@
       .map((cat) => {
         const num = String(cat.id).padStart(2, "0");
         const storage = String(cat.storage || "ambient").toLowerCase();
+        const itemCount = Array.isArray(cat.items)
+          ? cat.items.filter((item) => item.active !== false).length
+          : 0;
         const isActive = cat.id === selectedCategoryId ? " active" : "";
         return `
           <button
             type="button"
-            class="category-card category-pill${isActive}"
+            class="category-card${isActive}"
             data-cat-id="${escapeHtml(cat.id)}"
             aria-label="Open details for ${escapeHtml(cat.name)}"
           >
-            <span class="category-top">
+            <div class="category-top">
               <span class="category-num">${escapeHtml(num)}</span>
               <span class="badge badge-${escapeHtml(storage)}">${escapeHtml(storage)}</span>
-            </span>
+            </div>
             <h3>${escapeHtml(cat.name)}</h3>
+            <span class="category-meta">${escapeHtml(String(itemCount))} ${itemCount === 1 ? "item" : "items"}</span>
           </button>
         `;
       })
       .join("");
 
-    categoriesGrid.querySelectorAll("[data-cat-id]").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const id = Number(pill.getAttribute("data-cat-id"));
+    categoriesGrid.querySelectorAll("[data-cat-id]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const id = Number(card.getAttribute("data-cat-id"));
         openDrawer(id);
       });
     });
