@@ -404,7 +404,7 @@ body[data-role="admin"] [data-admin-only="true"] {
   color: var(--muted);
 }
 
-/* Categories (3-Column Boxes Left 40%, min 100px + Sticky Details Table Right 60%) */
+/* Categories (3-Column Boxes Left 40%, min 70px + Sticky Details Table Right 60%) */
 .section-header-row {
   display: flex;
   justify-content: space-between;
@@ -455,22 +455,22 @@ body[data-role="admin"] [data-admin-only="true"] {
 
 .catalog-layout {
   display: grid;
-  grid-template-columns: minmax(100px, 40%) minmax(0, 60%);
+  grid-template-columns: minmax(70px, 40%) minmax(0, 60%);
   gap: 1rem;
   align-items: start;
 }
 
-/* 3-Column Box Grid on Desktop (40% width, min 100px per box on all devices) */
+/* 3-Column Box Grid on Desktop (40% width, min 70px per box on all devices) */
 .categories-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(100px, 1fr));
+  grid-template-columns: repeat(3, minmax(70px, 1fr));
   gap: 0.5rem;
-  min-width: 100px;
+  min-width: 70px;
 }
 
 .category-card {
   width: 100%;
-  min-width: 100px;
+  min-width: 70px;
   text-align: left;
   font-family: inherit;
   background: var(--surface);
@@ -757,18 +757,19 @@ body[data-role="admin"] [data-admin-only="true"] {
   text-align: center;
 }
 
-/* Responsive: keep 40/60 split and never let box width go below 100px */
+/* Responsive: keep 40/60 split, min 70px boxes, and keep details card sticky while scrolling */
 @media (max-width: 1024px) {
   .catalog-layout {
-    grid-template-columns: minmax(100px, 40%) minmax(0, 60%);
+    grid-template-columns: minmax(70px, 40%) minmax(0, 60%);
     gap: 0.75rem;
   }
   .categories-grid {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
   }
   .details-card {
-    position: static;
-    max-height: 540px;
+    position: sticky;
+    top: 84px;
+    max-height: calc(100vh - 100px);
     padding: 1rem;
   }
   .about-grid {
@@ -784,14 +785,17 @@ body[data-role="admin"] [data-admin-only="true"] {
     padding: 0 0.65rem;
   }
   .catalog-layout {
-    grid-template-columns: minmax(100px, 40%) minmax(0, 60%);
+    grid-template-columns: minmax(70px, 40%) minmax(0, 60%);
     gap: 0.5rem;
   }
   .categories-grid {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
     gap: 0.4rem;
   }
   .details-card {
+    position: sticky;
+    top: 78px;
+    max-height: calc(100vh - 92px);
     padding: 0.75rem;
   }
   .details-card h3 {
