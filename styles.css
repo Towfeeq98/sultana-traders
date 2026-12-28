@@ -757,14 +757,14 @@ body[data-role="admin"] [data-admin-only="true"] {
   text-align: center;
 }
 
-/* Responsive: keep 40/60 split, min 70px boxes, and keep details card sticky while scrolling */
+/* Responsive: keep 40/60 split, cap at 3 columns, min 70px boxes, and keep details card sticky while scrolling */
 @media (max-width: 1024px) {
   .catalog-layout {
     grid-template-columns: minmax(70px, 40%) minmax(0, 60%);
     gap: 0.75rem;
   }
   .categories-grid {
-    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(max(70px, calc((100% - 1rem) / 3)), 1fr));
   }
   .details-card {
     position: sticky;
@@ -789,7 +789,7 @@ body[data-role="admin"] [data-admin-only="true"] {
     gap: 0.5rem;
   }
   .categories-grid {
-    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(max(70px, calc((100% - 0.8rem) / 3)), 1fr));
     gap: 0.4rem;
   }
   .details-card {
