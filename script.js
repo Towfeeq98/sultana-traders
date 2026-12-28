@@ -155,7 +155,7 @@
 
     if (categoryCountText) {
       categoryCountText.textContent = filtered.length
-        ? `Showing ${filtered.length} of ${allCategories.length} categories (auto-column pills, 25% width). Click any pill to load its table.`
+        ? `Showing ${filtered.length} of ${allCategories.length} categories (3-column boxes, 40% width). Click any box to load its table.`
         : "No categories or products match your current filter.";
     }
 
@@ -178,22 +178,24 @@
         return `
           <button
             type="button"
-            class="category-pill${isActive}"
+            class="category-card${isActive}"
             data-cat-id="${escapeHtml(cat.id)}"
-            data-storage="${escapeHtml(storage)}"
-            title="${escapeHtml(`${num}. ${cat.name} (${storage}, ${itemCount} items)`)}"
-            aria-label="${escapeHtml(`${num}. ${cat.name}`)}"
+            aria-label="Show details for ${escapeHtml(cat.name)}"
           >
-            <span class="category-pill-dot" aria-hidden="true"></span>
-            <span>${escapeHtml(num)}</span>
+            <div class="category-top">
+              <span class="category-num">${escapeHtml(num)}</span>
+              <span class="badge badge-${escapeHtml(storage)}">${escapeHtml(storage)}</span>
+            </div>
+            <h3>${escapeHtml(cat.name)}</h3>
+            <span class="category-meta">${escapeHtml(String(itemCount))} ${itemCount === 1 ? "item" : "items"}</span>
           </button>
         `;
       })
       .join("");
 
-    categoriesGrid.querySelectorAll("[data-cat-id]").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const id = Number(pill.getAttribute("data-cat-id"));
+    categoriesGrid.querySelectorAll("[data-cat-id]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const id = Number(card.getAttribute("data-cat-id"));
         selectCategory(id);
       });
     });
