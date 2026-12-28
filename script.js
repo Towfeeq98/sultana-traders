@@ -15,13 +15,12 @@
   const mainNav = document.getElementById("mainNav");
   const storagePills = document.querySelectorAll(".pill-group .pill[data-storage]");
 
-  // Left slide-out drawer elements
-  const modalBackdrop = document.getElementById("categoryModal");
-  const modalClose = document.getElementById("modalClose");
-  const modalBadge = document.getElementById("modalBadge");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalDesc = document.getElementById("modalDesc");
-  const modalItems = document.getElementById("modalItems");
+  // Sticky right details card elements
+  const detailBadge = document.getElementById("detailBadge");
+  const detailItemCount = document.getElementById("detailItemCount");
+  const detailTitle = document.getElementById("detailTitle");
+  const detailDesc = document.getElementById("detailDesc");
+  const detailItems = document.getElementById("detailItems");
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -69,9 +68,71 @@
         const id = Number(btn.getAttribute("data-cat-id"));
         productsDropdown.classList.remove("open");
         if (productsDropBtn) productsDropBtn.setAttribute("aria-expanded", "false");
-        openDrawer(id);
+        selectCategory(id);
+        const section = document.getElementById("categories");
+        if (section) section.scrollIntoView({ behavior: "smooth" });
       });
     });
+  }
+
+  function renderDetailsCard(cat) {
+    if (!cat) {
+      if (detailTitle) detailTitle.textContent = "No Category Selected";
+      if (detailDesc) detailDesc.textContent = "Adjust your search or storage filter to view items.";
+      if (detailItemCount) detailItemCount.textContent = "0 items";
+      if (detailItems) detailItems.innerHTML = "";
+      return;
+    }
+
+    const storage = String(cat.storage || "ambient").toLowerCase();
+    if (detailBadge) {
+      detailBadge.textContent = storage;
+      detailBadge.className = `badge badge-${storage}`;
+    }
+    if (detailTitle) {
+      detailTitle.textContent = `${String(cat.id).padStart(2, "0")}. ${cat.name}`;
+    }
+    if (detailDesc) {
+      detailDesc.textContent = cat.desc || cat.description || "";
+    }
+
+    const items = Array.isArray(cat.items)
+      ? cat.items.filter((item) => item.active !== false)
+      : [];
+
+    if (detailItemCount) {
+      detailItemCount.textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
+    }
+
+    if (detailItems) {
+      if (!items.length) {
+        detailItems.innerHTML = `<div class="details-item-row"><span>No products listed in this category yet.</span></div>`;
+      } else {
+        detailItems.innerHTML = items
+          .map((item) => {
+            const name = item.product || item.product_name || "Unnamed item";
+            const meta = [item.packing, item.remarks].filter(Boolean).join(" · ");
+            return `
+              <div class="details-item-row">
+                <div>
+                  <strong>${escapeHtml(name)}</strong>
+                  ${item.sku ? `<div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(item.sku)}</div>` : ""}
+                </div>
+                <span style="font-size:0.8rem;color:var(--muted);white-space:nowrap;margin-left:0.65rem;">${escapeHtml(meta)}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+  }
+
+  function selectCategory(categoryId) {
+    const cat = allCategories.find((c) => Number(c.id) === Number(categoryId));
+    if (!cat) return;
+    selectedCategoryId = cat.id;
+    renderCategories();
+    renderDetailsCard(cat);
   }
 
   function renderCategories() {
@@ -80,13 +141,18 @@
 
     if (categoryCountText) {
       categoryCountText.textContent = filtered.length
-        ? `Showing ${filtered.length} of ${allCategories.length} categories. Select any category card to view its full product details on the left.`
+        ? `Showing ${filtered.length} of ${allCategories.length} categories in the 2×8 grid. Click any card to update the details on the right.`
         : "No categories or products match your current filter.";
     }
 
     if (!filtered.length) {
       categoriesGrid.innerHTML = "";
+      renderDetailsCard(null);
       return;
+    }
+
+    if (!filtered.some((c) => Number(c.id) === Number(selectedCategoryId))) {
+      selectedCategoryId = filtered[0].id;
     }
 
     categoriesGrid.innerHTML = filtered
@@ -96,13 +162,13 @@
         const itemCount = Array.isArray(cat.items)
           ? cat.items.filter((item) => item.active !== false).length
           : 0;
-        const isActive = cat.id === selectedCategoryId ? " active" : "";
+        const isActive = Number(cat.id) === Number(selectedCategoryId) ? " active" : "";
         return `
           <button
             type="button"
             class="category-card${isActive}"
             data-cat-id="${escapeHtml(cat.id)}"
-            aria-label="Open details for ${escapeHtml(cat.name)}"
+            aria-label="Show details for ${escapeHtml(cat.name)}"
           >
             <div class="category-top">
               <span class="category-num">${escapeHtml(num)}</span>
@@ -118,64 +184,12 @@
     categoriesGrid.querySelectorAll("[data-cat-id]").forEach((card) => {
       card.addEventListener("click", () => {
         const id = Number(card.getAttribute("data-cat-id"));
-        openDrawer(id);
+        selectCategory(id);
       });
     });
-  }
 
-  function openDrawer(categoryId) {
-    const cat = allCategories.find((c) => Number(c.id) === Number(categoryId));
-    if (!cat || !modalBackdrop) return;
-
-    selectedCategoryId = cat.id;
-    renderCategories();
-
-    const storage = String(cat.storage || "ambient").toLowerCase();
-    if (modalBadge) {
-      modalBadge.textContent = storage.toUpperCase();
-      modalBadge.className = `modal-badge badge-${storage}`;
-    }
-    if (modalTitle) {
-      modalTitle.textContent = `${String(cat.id).padStart(2, "0")}. ${cat.name}`;
-    }
-    if (modalDesc) {
-      modalDesc.textContent = cat.desc || cat.description || "";
-    }
-
-    if (modalItems) {
-      const items = Array.isArray(cat.items) ? cat.items : [];
-      if (!items.length) {
-        modalItems.innerHTML = `<div class="modal-item-row"><span>No products listed in this category yet.</span></div>`;
-      } else {
-        modalItems.innerHTML = items
-          .filter((item) => item.active !== false)
-          .map((item) => {
-            const name = item.product || item.product_name || "Unnamed item";
-            const meta = [item.packing, item.remarks].filter(Boolean).join(" · ");
-            return `
-              <div class="modal-item-row">
-                <div>
-                  <strong>${escapeHtml(name)}</strong>
-                  ${item.sku ? `<div style="font-size:0.76rem;color:var(--muted);">${escapeHtml(item.sku)}</div>` : ""}
-                </div>
-                <span style="font-size:0.82rem;color:var(--muted);white-space:nowrap;margin-left:0.75rem;">${escapeHtml(meta)}</span>
-              </div>
-            `;
-          })
-          .join("");
-      }
-    }
-
-    modalBackdrop.hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeDrawer() {
-    if (!modalBackdrop) return;
-    modalBackdrop.hidden = true;
-    document.body.style.overflow = "";
-    selectedCategoryId = null;
-    renderCategories();
+    const activeCat = filtered.find((c) => Number(c.id) === Number(selectedCategoryId)) || filtered[0];
+    renderDetailsCard(activeCat);
   }
 
   // Event listeners
@@ -217,24 +231,6 @@
     });
   }
 
-  if (modalClose) {
-    modalClose.addEventListener("click", closeDrawer);
-  }
-
-  if (modalBackdrop) {
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) {
-        closeDrawer();
-      }
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modalBackdrop && !modalBackdrop.hidden) {
-      closeDrawer();
-    }
-  });
-
   // Load catalog from products.json
   fetch("products.json")
     .then((res) => {
@@ -243,6 +239,9 @@
     })
     .then((data) => {
       allCategories = Array.isArray(data.categories) ? data.categories : [];
+      if (allCategories.length && selectedCategoryId === null) {
+        selectedCategoryId = allCategories[0].id;
+      }
       renderDropdown();
       renderCategories();
     })

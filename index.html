@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sultana Traders — Wholesale &amp; Retail Provisions Since 1968 | Singapore</title>
   <link rel="icon" type="image/png" href="images/stlogo_favicon.png" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Sticky Header -->
@@ -114,14 +114,14 @@
       </div>
     </section>
 
-    <!-- 16 Product Categories Section (Compact Category Grid + Left Slide-Out Details Drawer) -->
+    <!-- 16 Product Categories Section (2x8 Compact Grid Left + Sticky Details Card Right) -->
     <section id="categories" class="section section-alt">
       <div class="container">
         <div class="section-header-row">
           <div>
             <span class="section-eyebrow">Product Catalog</span>
             <h2>Our 16 Product Categories</h2>
-            <p id="categoryCountText">Select any category card to view its full product details on the left.</p>
+            <p id="categoryCountText">Click any category in the 2×8 grid on the left to inspect its items.</p>
           </div>
           <div class="header-controls">
             <div class="pill-group" role="group" aria-label="Filter categories by storage type">
@@ -136,7 +136,28 @@
           </div>
         </div>
 
-        <div id="categoriesGrid" class="categories-grid" aria-live="polite"></div>
+        <div class="catalog-layout">
+          <div id="categoriesGrid" class="categories-grid" aria-live="polite"></div>
+
+          <aside id="detailsCard" class="details-card" aria-live="polite">
+            <div class="details-header">
+              <span id="detailBadge" class="badge badge-frozen">frozen</span>
+              <span id="detailItemCount" class="details-count">0 items</span>
+            </div>
+            <h3 id="detailTitle">Select a Category</h3>
+            <p id="detailDesc" class="details-desc"></p>
+            <div class="details-actions">
+              <button type="button" class="btn-primary edit-btn admin-only" data-admin-only="true" id="editCategoryBtn">
+                Edit Category
+              </button>
+            </div>
+            <div id="detailItems" class="details-items"></div>
+            <p class="details-enquiry">
+              Need wholesale pricing or custom pack sizes?
+              <a href="mailto:sales@sultanatraders.com">Contact our team</a>.
+            </p>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -184,26 +205,6 @@
     </div>
   </footer>
 
-  <!-- Left Slide-Out Details Drawer (Opens When Clicking a Category Card) -->
-  <div id="categoryModal" class="modal-backdrop" hidden>
-    <aside class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button type="button" id="modalClose" class="modal-close" aria-label="Close drawer">&times;</button>
-      <span id="modalBadge" class="modal-badge">Ambient</span>
-      <h3 id="modalTitle">Category Details</h3>
-      <p id="modalDesc" class="modal-desc"></p>
-      <div id="modalItems" class="modal-items"></div>
-      <div class="modal-actions">
-        <button type="button" class="btn-primary edit-btn admin-only" data-admin-only="true" id="editCategoryBtn">
-          Edit Category
-        </button>
-      </div>
-      <p class="modal-enquiry">
-        Need wholesale pricing or custom pack sizes?
-        <a href="mailto:sales@sultanatraders.com">Contact our team</a>.
-      </p>
-    </aside>
-  </div>
-
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
