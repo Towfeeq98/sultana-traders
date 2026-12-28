@@ -1,0 +1,2120 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-12-28",
+  "total_categories": 16,
+  "total_items": 244,
+  "categories": [
+    {
+      "id": 1,
+      "slug": "fresh-frozen-meats",
+      "name": "Fresh/Frozen Meats",
+      "storage": "frozen",
+      "desc": "Mutton, poultry, beef & restaurant-ready portion cuts.",
+      "source_csv": "1-Fresh-Frozen-Meats-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-01-001",
+          "s_no": 1,
+          "product": "Mutton Boneless Cube",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-002",
+          "s_no": 2,
+          "product": "Mutton Boneless Cube",
+          "packing": "Kg",
+          "remarks": "Fresh",
+          "active": true
+        },
+        {
+          "sku": "ST-01-003",
+          "s_no": 3,
+          "product": "Mutton Boneless Minced",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-004",
+          "s_no": 4,
+          "product": "Mutton Chops",
+          "packing": "Kg",
+          "remarks": "Chill",
+          "active": true
+        },
+        {
+          "sku": "ST-01-005",
+          "s_no": 5,
+          "product": "Mutton Ribs",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-006",
+          "s_no": 6,
+          "product": "Mutton Ribs",
+          "packing": "Kg",
+          "remarks": "Fresh",
+          "active": true
+        },
+        {
+          "sku": "ST-01-007",
+          "s_no": 7,
+          "product": "Mutton Leg Whole",
+          "packing": "Kg",
+          "remarks": "Fresh",
+          "active": true
+        },
+        {
+          "sku": "ST-01-008",
+          "s_no": 8,
+          "product": "Mutton Cube No Fats/Lean",
+          "packing": "Kg",
+          "remarks": "Special",
+          "active": true
+        },
+        {
+          "sku": "ST-01-009",
+          "s_no": 9,
+          "product": "Mutton Tripe",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-010",
+          "s_no": 10,
+          "product": "Mutton Bone",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-011",
+          "s_no": 11,
+          "product": "Beef Boneless Cube",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-012",
+          "s_no": 12,
+          "product": "Beef Boneless Minced",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-013",
+          "s_no": 13,
+          "product": "Beef Topside No Fats/Wein",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-014",
+          "s_no": 14,
+          "product": "Beef - Ox Tail",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-015",
+          "s_no": 15,
+          "product": "Beef Bones",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-016",
+          "s_no": 16,
+          "product": "Beef Ribs",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-017",
+          "s_no": 17,
+          "product": "Beef Tripe",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-018",
+          "s_no": 18,
+          "product": "Beef Lean Cut Cube",
+          "packing": "Kg",
+          "remarks": "Frozen",
+          "active": true
+        },
+        {
+          "sku": "ST-01-019",
+          "s_no": 19,
+          "product": "Lamb Chop (18 kg)",
+          "packing": "Ctn",
+          "remarks": "Chill",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "frozen-foods",
+      "name": "Frozen Foods",
+      "storage": "frozen",
+      "desc": "Roti prata, chappati, samosas, frozen vegetables & snacks.",
+      "source_csv": "2-Frozen-Foods-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-02-001",
+          "s_no": 1,
+          "product": "Roti Prata (5 pcs)",
+          "packing": "Pkt",
+          "remarks": "Kawan",
+          "active": true
+        },
+        {
+          "sku": "ST-02-002",
+          "s_no": 2,
+          "product": "Chappati (10 pcs)",
+          "packing": "Pkt",
+          "remarks": "Kawan",
+          "active": true
+        },
+        {
+          "sku": "ST-02-003",
+          "s_no": 3,
+          "product": "Aloo Prata (4 pcs)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-02-004",
+          "s_no": 4,
+          "product": "Gobi Prata (4 pcs)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-02-005",
+          "s_no": 5,
+          "product": "Paneer Prata (4 pcs)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-02-006",
+          "s_no": 6,
+          "product": "Methi Prata (4 pcs)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-02-007",
+          "s_no": 7,
+          "product": "Muli Prata (4 pcs)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-02-008",
+          "s_no": 8,
+          "product": "Bagedel (Potato Dumpling) (12 pcs)",
+          "packing": "Pkt",
+          "remarks": "TMF",
+          "active": true
+        },
+        {
+          "sku": "ST-02-009",
+          "s_no": 9,
+          "product": "Epok-epok Potato (20 pcs)",
+          "packing": "Pkt",
+          "remarks": "Nur",
+          "active": true
+        },
+        {
+          "sku": "ST-02-010",
+          "s_no": 10,
+          "product": "Epok-epok Sardine (20 pcs)",
+          "packing": "Pkt",
+          "remarks": "Nur",
+          "active": true
+        },
+        {
+          "sku": "ST-02-011",
+          "s_no": 11,
+          "product": "Green Bean Cake (10 pcs)",
+          "packing": "Pkt",
+          "remarks": "Nur",
+          "active": true
+        },
+        {
+          "sku": "ST-02-012",
+          "s_no": 12,
+          "product": "Tapioca Cake (10 pcs)",
+          "packing": "Pkt",
+          "remarks": "Nur",
+          "active": true
+        },
+        {
+          "sku": "ST-02-013",
+          "s_no": 13,
+          "product": "Cottage Cheese Paneer (1 kg)",
+          "packing": "Pkt",
+          "remarks": "Cube/Block",
+          "active": true
+        },
+        {
+          "sku": "ST-02-014",
+          "s_no": 14,
+          "product": "Kova (Indian milk solid)",
+          "packing": "Kg",
+          "remarks": "Nanak",
+          "active": true
+        },
+        {
+          "sku": "ST-02-015",
+          "s_no": 15,
+          "product": "Frozen Methi (380 g)",
+          "packing": "Pkt",
+          "remarks": "Swad",
+          "active": true
+        },
+        {
+          "sku": "ST-02-016",
+          "s_no": 16,
+          "product": "Beef Ball (500 g)",
+          "packing": "Pkt",
+          "remarks": "Armiyah",
+          "active": true
+        },
+        {
+          "sku": "ST-02-017",
+          "s_no": 17,
+          "product": "Paru Berempah (500 g)",
+          "packing": "Pkt",
+          "remarks": "Armiyah",
+          "active": true
+        },
+        {
+          "sku": "ST-02-018",
+          "s_no": 18,
+          "product": "Roti Prata Cooked (200 pcs)",
+          "packing": "Ctn",
+          "remarks": "As-sufi",
+          "active": true
+        },
+        {
+          "sku": "ST-02-019",
+          "s_no": 19,
+          "product": "Kesar Rasmalai (10 pcs)",
+          "packing": "Pkt",
+          "remarks": "Nanak",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "fresh-cooked-foods",
+      "name": "Fresh Cooked North/South Indian Foods",
+      "storage": "chilled",
+      "desc": "Freshly made vadai, idli, thosai, curries & traditional Indian breads.",
+      "source_csv": "3-Fresh-Cooked-NorthSouth-Indian-Foods-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-03-001",
+          "s_no": 1,
+          "product": "Plain Vadai",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-002",
+          "s_no": 2,
+          "product": "Masala Vadai",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-003",
+          "s_no": 3,
+          "product": "Idli With Condiments",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-004",
+          "s_no": 4,
+          "product": "Thosai With Condiments",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-005",
+          "s_no": 5,
+          "product": "Puttumayam With Condiments",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-006",
+          "s_no": 6,
+          "product": "Chappati Fresh",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-007",
+          "s_no": 7,
+          "product": "Vegetable Pakoras",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-008",
+          "s_no": 8,
+          "product": "Vegetable Samosa",
+          "packing": "Pc",
+          "remarks": "Cocktail",
+          "active": true
+        },
+        {
+          "sku": "ST-03-009",
+          "s_no": 9,
+          "product": "Puri With Condiments",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-010",
+          "s_no": 10,
+          "product": "Bismillah Bhath",
+          "packing": "Per Pax",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-011",
+          "s_no": 11,
+          "product": "Curd Rice / Yoghurt Rice",
+          "packing": "Per Pax",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-012",
+          "s_no": 12,
+          "product": "Bathura With Condiments",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-013",
+          "s_no": 13,
+          "product": "Roti Prata Fresh Plain",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-014",
+          "s_no": 14,
+          "product": "Roti Prata With Gravy",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-015",
+          "s_no": 15,
+          "product": "Chicken/Mutton Murtabak",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-016",
+          "s_no": 16,
+          "product": "Chicken Murtabak Fillings",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-017",
+          "s_no": 17,
+          "product": "Roti Jala",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-03-018",
+          "s_no": 18,
+          "product": "Veg./Tomato Uttappam (with condiments)",
+          "packing": "Pc",
+          "remarks": "",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "heat-n-eat",
+      "name": "Heat-n-Eat Products",
+      "storage": "ambient",
+      "desc": "Convenient retort pouches & authentic ready-to-serve meals.",
+      "source_csv": "4-Heat-n-Eat-Products-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-04-001",
+          "s_no": 1,
+          "product": "Palak Paneer (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-002",
+          "s_no": 2,
+          "product": "Muter Paneer (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-003",
+          "s_no": 3,
+          "product": "Navaratna Kurma (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-004",
+          "s_no": 4,
+          "product": "Shahi Rajma (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-005",
+          "s_no": 5,
+          "product": "Aloo Gobi (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-006",
+          "s_no": 6,
+          "product": "Aloo Jeera (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-007",
+          "s_no": 7,
+          "product": "Gaja Halva (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-008",
+          "s_no": 8,
+          "product": "Paneer Makani (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-009",
+          "s_no": 9,
+          "product": "Dhal Tadka (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-010",
+          "s_no": 10,
+          "product": "Bindi Masala (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-011",
+          "s_no": 11,
+          "product": "Aloo Mutter (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-012",
+          "s_no": 12,
+          "product": "Aloo Bondah (320 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-013",
+          "s_no": 13,
+          "product": "Vegetable Cutlet (320 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-014",
+          "s_no": 14,
+          "product": "Punjabi Samosa (25 pcs)",
+          "packing": "Box",
+          "remarks": "Nic's",
+          "active": true
+        },
+        {
+          "sku": "ST-04-015",
+          "s_no": 15,
+          "product": "Butter Chicken (320 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-016",
+          "s_no": 16,
+          "product": "Kabuli Chana (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-017",
+          "s_no": 17,
+          "product": "Peas Mushroom (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-018",
+          "s_no": 18,
+          "product": "Veg. Jal Piyezi (200 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        },
+        {
+          "sku": "ST-04-019",
+          "s_no": 19,
+          "product": "Rogan Josh (290 g)",
+          "packing": "Pkt",
+          "remarks": "Kohinoor",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "flour",
+      "name": "Flour",
+      "storage": "ambient",
+      "desc": "Besan, tosai, atta, maida, rice flour & specialty cooking starches.",
+      "source_csv": "5-Flour-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-05-001",
+          "s_no": 1,
+          "product": "Besan Flour Grade A",
+          "packing": "Kg",
+          "remarks": "Rajdhani",
+          "active": true
+        },
+        {
+          "sku": "ST-05-002",
+          "s_no": 2,
+          "product": "Tosai Flour (500 g)",
+          "packing": "Pkt",
+          "remarks": "Navaratna",
+          "active": true
+        },
+        {
+          "sku": "ST-05-003",
+          "s_no": 3,
+          "product": "Tosai Flour (200 g)",
+          "packing": "Pkt",
+          "remarks": "Git's",
+          "active": true
+        },
+        {
+          "sku": "ST-05-004",
+          "s_no": 4,
+          "product": "Kamen Dhokla Yellow (200 g)",
+          "packing": "Pkt",
+          "remarks": "Git's",
+          "active": true
+        },
+        {
+          "sku": "ST-05-005",
+          "s_no": 5,
+          "product": "Kamen Dhokla White (500 g)",
+          "packing": "Pkt",
+          "remarks": "Git's",
+          "active": true
+        },
+        {
+          "sku": "ST-05-006",
+          "s_no": 6,
+          "product": "Vadai Flour (200 g)",
+          "packing": "Pkt",
+          "remarks": "Git's",
+          "active": true
+        },
+        {
+          "sku": "ST-05-007",
+          "s_no": 7,
+          "product": "Idli Flour (200 g)",
+          "packing": "Pkt",
+          "remarks": "Git's",
+          "active": true
+        },
+        {
+          "sku": "ST-05-008",
+          "s_no": 8,
+          "product": "Plain Flour (1 kg)",
+          "packing": "Pkt",
+          "remarks": "Cempaka",
+          "active": true
+        },
+        {
+          "sku": "ST-05-009",
+          "s_no": 9,
+          "product": "Gulab Jamun Flour (200 g)",
+          "packing": "Pkt",
+          "remarks": "Git's",
+          "active": true
+        },
+        {
+          "sku": "ST-05-010",
+          "s_no": 10,
+          "product": "Rabdi Flour (200 g)",
+          "packing": "Pkt",
+          "remarks": "Git's",
+          "active": true
+        },
+        {
+          "sku": "ST-05-011",
+          "s_no": 11,
+          "product": "Kulfi Flour (200 g)",
+          "packing": "Pkt",
+          "remarks": "Git's",
+          "active": true
+        },
+        {
+          "sku": "ST-05-012",
+          "s_no": 12,
+          "product": "Seafood Batter Flour (1 kg)",
+          "packing": "Pkt",
+          "remarks": "Thai",
+          "active": true
+        },
+        {
+          "sku": "ST-05-013",
+          "s_no": 13,
+          "product": "Kentucky Flour (200 g)",
+          "packing": "Pkt",
+          "remarks": "Adabi",
+          "active": true
+        },
+        {
+          "sku": "ST-05-014",
+          "s_no": 14,
+          "product": "Tapioca Flour (500 g)",
+          "packing": "Pkt",
+          "remarks": "Hen",
+          "active": true
+        },
+        {
+          "sku": "ST-05-015",
+          "s_no": 15,
+          "product": "Corn Flour (400 g)",
+          "packing": "Pkt",
+          "remarks": "Hen",
+          "active": true
+        },
+        {
+          "sku": "ST-05-016",
+          "s_no": 16,
+          "product": "Barley Flour",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-05-017",
+          "s_no": 17,
+          "product": "Sweet Potato Flour (500 g)",
+          "packing": "Pkt",
+          "remarks": "Ng's",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "lentils-and-pulses",
+      "name": "Lentils and Pulses",
+      "storage": "ambient",
+      "desc": "Yellow dhal, black dhal, moong dhal, chickpeas & whole beans.",
+      "source_csv": "6-Lentils-and-Pulses-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-06-001",
+          "s_no": 1,
+          "product": "Yellow Dhal (Dhal Tur)",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-002",
+          "s_no": 2,
+          "product": "Black Dhal (Dhal Makani)",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-003",
+          "s_no": 3,
+          "product": "Moong Dhal Washed",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-004",
+          "s_no": 4,
+          "product": "Mysore Dhal (Red Lentil)",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-005",
+          "s_no": 5,
+          "product": "Channa Dhal",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-006",
+          "s_no": 6,
+          "product": "Rajma (Red Kidney Beans)",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-007",
+          "s_no": 7,
+          "product": "Rajma Chitra",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-008",
+          "s_no": 8,
+          "product": "Sagoo Seed",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-009",
+          "s_no": 9,
+          "product": "White Dhal Whole/Split",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-010",
+          "s_no": 10,
+          "product": "Mustard Black",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-011",
+          "s_no": 11,
+          "product": "Fenugreek",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-012",
+          "s_no": 12,
+          "product": "Mixed Spices For Fish",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-013",
+          "s_no": 13,
+          "product": "Star Anise",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-014",
+          "s_no": 14,
+          "product": "Green Cardamom",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-015",
+          "s_no": 15,
+          "product": "Black Cardamom",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-016",
+          "s_no": 16,
+          "product": "Cloves Whole",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-017",
+          "s_no": 17,
+          "product": "Buah Keluak Whole",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-06-018",
+          "s_no": 18,
+          "product": "Chick Peas Dried",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "spice-pastes",
+      "name": "Spice Pastes",
+      "storage": "chilled",
+      "desc": "Garlic, ginger, blue ginger, lemongrass & traditional marinades.",
+      "source_csv": "7-Spice-Pastes-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-07-001",
+          "s_no": 1,
+          "product": "Garlic Paste (3/5 kg)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-07-002",
+          "s_no": 2,
+          "product": "Ginger Paste (3/5 kg)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-07-003",
+          "s_no": 3,
+          "product": "Blue Ginger Paste (3/5 kg)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-07-004",
+          "s_no": 4,
+          "product": "Lemon Grass (3/5 kg)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-07-005",
+          "s_no": 5,
+          "product": "Candlenut (3/5 kg)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-07-006",
+          "s_no": 6,
+          "product": "Turmeric Paste (2/3/5 kg)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-07-007",
+          "s_no": 7,
+          "product": "Shallot Paste (2/3/5 kg)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-07-008",
+          "s_no": 8,
+          "product": "Chilli Paste (3 kg)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-07-009",
+          "s_no": 9,
+          "product": "Chilli Paste",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-07-010",
+          "s_no": 10,
+          "product": "Prawn Sambal",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-07-011",
+          "s_no": 11,
+          "product": "Butter Chicken Cooked",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-07-012",
+          "s_no": 12,
+          "product": "Buah Keluak Paste",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "spice-powders",
+      "name": "Spice Powders",
+      "storage": "ambient",
+      "desc": "Ground single spices, curry powders & blended masalas.",
+      "source_csv": "8-Spice-Powders-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-08-001",
+          "s_no": 1,
+          "product": "Meat Curry Powder",
+          "packing": "Kg",
+          "remarks": "Baba's",
+          "active": true
+        },
+        {
+          "sku": "ST-08-002",
+          "s_no": 2,
+          "product": "Fish Curry Powder",
+          "packing": "Kg",
+          "remarks": "Baba's",
+          "active": true
+        },
+        {
+          "sku": "ST-08-003",
+          "s_no": 3,
+          "product": "Turmeric Powder",
+          "packing": "Kg",
+          "remarks": "Baba's",
+          "active": true
+        },
+        {
+          "sku": "ST-08-004",
+          "s_no": 4,
+          "product": "Turmeric Powder",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-08-005",
+          "s_no": 5,
+          "product": "Cumin Powder",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-08-006",
+          "s_no": 6,
+          "product": "Cumin Powder",
+          "packing": "Kg",
+          "remarks": "Baba's",
+          "active": true
+        },
+        {
+          "sku": "ST-08-007",
+          "s_no": 7,
+          "product": "Coriander Powder",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-08-008",
+          "s_no": 8,
+          "product": "Coriander Powder",
+          "packing": "Kg",
+          "remarks": "Baba's",
+          "active": true
+        },
+        {
+          "sku": "ST-08-009",
+          "s_no": 9,
+          "product": "Chilli Powder",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-08-010",
+          "s_no": 10,
+          "product": "Chilli Powder",
+          "packing": "Kg",
+          "remarks": "Baba's",
+          "active": true
+        },
+        {
+          "sku": "ST-08-011",
+          "s_no": 11,
+          "product": "Fennel Powder",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-08-012",
+          "s_no": 12,
+          "product": "Beryani Powder",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-08-013",
+          "s_no": 13,
+          "product": "Beryani Powder (100 g)",
+          "packing": "Pkt",
+          "remarks": "Shan",
+          "active": true
+        },
+        {
+          "sku": "ST-08-014",
+          "s_no": 14,
+          "product": "Dhal Powder-besan",
+          "packing": "Kg",
+          "remarks": "Rajdhani",
+          "active": true
+        },
+        {
+          "sku": "ST-08-015",
+          "s_no": 15,
+          "product": "Nutmeg Powder",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-08-016",
+          "s_no": 16,
+          "product": "Cinnamon Powder",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-08-017",
+          "s_no": 17,
+          "product": "Dried Ginger Powder",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-08-018",
+          "s_no": 18,
+          "product": "White Pepper Powder",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-08-019",
+          "s_no": 19,
+          "product": "Black Pepper Powder",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "rice",
+      "name": "Rice",
+      "storage": "ambient",
+      "desc": "Aged basmati, ponni, sonamasuri & fragrant specialty rice.",
+      "source_csv": "9-Rice-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-09-001",
+          "s_no": 1,
+          "product": "Basmati Rice (5 kg)",
+          "packing": "Pkt",
+          "remarks": "Dawaat",
+          "active": true
+        },
+        {
+          "sku": "ST-09-002",
+          "s_no": 2,
+          "product": "Basmati Rice Classic (5 kg)",
+          "packing": "Pkt",
+          "remarks": "Ind.gate",
+          "active": true
+        },
+        {
+          "sku": "ST-09-003",
+          "s_no": 3,
+          "product": "Basmati Rice Premium (5 kg)",
+          "packing": "Pkt",
+          "remarks": "Ind.gate",
+          "active": true
+        },
+        {
+          "sku": "ST-09-004",
+          "s_no": 4,
+          "product": "Basmati Rice (25 kg)",
+          "packing": "Pkt",
+          "remarks": "Dawood",
+          "active": true
+        },
+        {
+          "sku": "ST-09-005",
+          "s_no": 5,
+          "product": "Basmati Rice (5 kg)",
+          "packing": "Pkt",
+          "remarks": "Mummy's",
+          "active": true
+        },
+        {
+          "sku": "ST-09-006",
+          "s_no": 6,
+          "product": "Basmati Rice Premium (5 kg)",
+          "packing": "Pkt",
+          "remarks": "Sakti Bhog",
+          "active": true
+        },
+        {
+          "sku": "ST-09-007",
+          "s_no": 7,
+          "product": "Indian Ponni Rice (5 kg)",
+          "packing": "Pkt",
+          "remarks": "Ambikas",
+          "active": true
+        },
+        {
+          "sku": "ST-09-008",
+          "s_no": 8,
+          "product": "Idli Rice",
+          "packing": "Kg",
+          "remarks": "Ambikas",
+          "active": true
+        },
+        {
+          "sku": "ST-09-009",
+          "s_no": 9,
+          "product": "Broken Rice",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-09-010",
+          "s_no": 10,
+          "product": "Pulut (White Glutinous) Rice",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-09-011",
+          "s_no": 11,
+          "product": "Black Glutinous Rice",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-09-012",
+          "s_no": 12,
+          "product": "Arabic Rice",
+          "packing": "Kg",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-09-013",
+          "s_no": 13,
+          "product": "Thai 3A Golden FP (5 kg)",
+          "packing": "Pkt",
+          "remarks": "Sultana",
+          "active": true
+        },
+        {
+          "sku": "ST-09-014",
+          "s_no": 14,
+          "product": "Five Grain Rice (330 g)",
+          "packing": "Pkt",
+          "remarks": "Green Max",
+          "active": true
+        },
+        {
+          "sku": "ST-09-015",
+          "s_no": 15,
+          "product": "Unpolished Organic Rice (1 kg)",
+          "packing": "Pkt",
+          "remarks": "White Elephant",
+          "active": true
+        },
+        {
+          "sku": "ST-09-016",
+          "s_no": 16,
+          "product": "Brown Rice (1 kg)",
+          "packing": "Pkt",
+          "remarks": "Paddy King",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "oil",
+      "name": "Oil",
+      "storage": "ambient",
+      "desc": "Pure ghee, mustard, sunflower, sesame & cooking oils.",
+      "source_csv": "10-Oil-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-10-001",
+          "s_no": 1,
+          "product": "Fern Ghee (1.60 kg)",
+          "packing": "Tin",
+          "remarks": "Australian",
+          "active": true
+        },
+        {
+          "sku": "ST-10-002",
+          "s_no": 2,
+          "product": "Leila Ghee (800 g)",
+          "packing": "Tin",
+          "remarks": "Australian",
+          "active": true
+        },
+        {
+          "sku": "ST-10-003",
+          "s_no": 3,
+          "product": "Amul Ghee (1 kg)",
+          "packing": "Tin",
+          "remarks": "India",
+          "active": true
+        },
+        {
+          "sku": "ST-10-004",
+          "s_no": 4,
+          "product": "RKG Ghee (1 kg)",
+          "packing": "Tin",
+          "remarks": "India",
+          "active": true
+        },
+        {
+          "sku": "ST-10-005",
+          "s_no": 5,
+          "product": "QBB Ghee (800 g)",
+          "packing": "Tin",
+          "remarks": "Australian",
+          "active": true
+        },
+        {
+          "sku": "ST-10-006",
+          "s_no": 6,
+          "product": "Sunflower Oil (2 ltr)",
+          "packing": "Btl",
+          "remarks": "India",
+          "active": true
+        },
+        {
+          "sku": "ST-10-007",
+          "s_no": 7,
+          "product": "Mustard Oil (500 g)",
+          "packing": "Btl",
+          "remarks": "India",
+          "active": true
+        },
+        {
+          "sku": "ST-10-008",
+          "s_no": 8,
+          "product": "Gingelly Oil (2 ltr)",
+          "packing": "Btl",
+          "remarks": "India",
+          "active": true
+        },
+        {
+          "sku": "ST-10-009",
+          "s_no": 9,
+          "product": "Vanaspathi Ghee (15 kg)",
+          "packing": "Tin",
+          "remarks": "India",
+          "active": true
+        },
+        {
+          "sku": "ST-10-010",
+          "s_no": 10,
+          "product": "Dhalda Oil (1 kg)",
+          "packing": "Pkt",
+          "remarks": "India",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "syrups",
+      "name": "Syrups",
+      "storage": "ambient",
+      "desc": "Rose syrup, lychee, lime & beverage concentrates.",
+      "source_csv": "11-Syrups-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-11-001",
+          "s_no": 1,
+          "product": "Rose Syrup (750 ml)",
+          "packing": "Btl",
+          "remarks": "Tg Kiat",
+          "active": true
+        },
+        {
+          "sku": "ST-11-002",
+          "s_no": 2,
+          "product": "Rose Syrup (2 ltr)",
+          "packing": "Btl",
+          "remarks": "F&N",
+          "active": true
+        },
+        {
+          "sku": "ST-11-003",
+          "s_no": 3,
+          "product": "Lychee Syrup (2 ltr)",
+          "packing": "Btl",
+          "remarks": "Asia Farm",
+          "active": true
+        },
+        {
+          "sku": "ST-11-004",
+          "s_no": 4,
+          "product": "Lime/Lemon Syrup (2 ltr)",
+          "packing": "Btl",
+          "remarks": "Asia Farm",
+          "active": true
+        },
+        {
+          "sku": "ST-11-005",
+          "s_no": 5,
+          "product": "Fruit-punch Syrup (2 ltr)",
+          "packing": "Btl",
+          "remarks": "Asia Farm",
+          "active": true
+        },
+        {
+          "sku": "ST-11-006",
+          "s_no": 6,
+          "product": "Blueberry Syrup (2 ltr)",
+          "packing": "Btl",
+          "remarks": "Asia Farm",
+          "active": true
+        },
+        {
+          "sku": "ST-11-007",
+          "s_no": 7,
+          "product": "Soursop Syrup (2 ltr)",
+          "packing": "Btl",
+          "remarks": "Asia Farm",
+          "active": true
+        },
+        {
+          "sku": "ST-11-008",
+          "s_no": 8,
+          "product": "Gula Melaka Syrup (5 ltr)",
+          "packing": "Btl",
+          "remarks": "Sultana",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "indian-brand-products",
+      "name": "Indian-Brand Products",
+      "storage": "ambient",
+      "desc": "Trusted packaged masalas & goods from leading Indian labels.",
+      "source_csv": "12-Indian-Brand-Products-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-12-001",
+          "s_no": 1,
+          "product": "Garam Masala (100 g)",
+          "packing": "Pkt",
+          "remarks": "MDH",
+          "active": true
+        },
+        {
+          "sku": "ST-12-002",
+          "s_no": 2,
+          "product": "Chat Masala (100 g)",
+          "packing": "Pkt",
+          "remarks": "MDH",
+          "active": true
+        },
+        {
+          "sku": "ST-12-003",
+          "s_no": 3,
+          "product": "Kasoori Methi (25 g)",
+          "packing": "Pkt",
+          "remarks": "MDH",
+          "active": true
+        },
+        {
+          "sku": "ST-12-004",
+          "s_no": 4,
+          "product": "Pav Bhaji Masala (100 g)",
+          "packing": "Pkt",
+          "remarks": "MDH",
+          "active": true
+        },
+        {
+          "sku": "ST-12-005",
+          "s_no": 5,
+          "product": "Kasmiri Chilli Powder (100 g)",
+          "packing": "Pkt",
+          "remarks": "MDH",
+          "active": true
+        },
+        {
+          "sku": "ST-12-006",
+          "s_no": 6,
+          "product": "Kitchen King Masala (500 g)",
+          "packing": "Pkt",
+          "remarks": "MDH",
+          "active": true
+        },
+        {
+          "sku": "ST-12-007",
+          "s_no": 7,
+          "product": "Channa Masala (100 g)",
+          "packing": "Pkt",
+          "remarks": "MDH",
+          "active": true
+        },
+        {
+          "sku": "ST-12-008",
+          "s_no": 8,
+          "product": "Amchur Powder (100 g)",
+          "packing": "Pkt",
+          "remarks": "MDH",
+          "active": true
+        },
+        {
+          "sku": "ST-12-009",
+          "s_no": 9,
+          "product": "Tandoori Masala (100 g)",
+          "packing": "Pkt",
+          "remarks": "MDH",
+          "active": true
+        },
+        {
+          "sku": "ST-12-010",
+          "s_no": 10,
+          "product": "Bombay Beryani Masala (100 g)",
+          "packing": "Pkt",
+          "remarks": "MDH",
+          "active": true
+        },
+        {
+          "sku": "ST-12-011",
+          "s_no": 11,
+          "product": "T-plus Masala (100 g)",
+          "packing": "Pkt",
+          "remarks": "MDH",
+          "active": true
+        },
+        {
+          "sku": "ST-12-012",
+          "s_no": 12,
+          "product": "Bombay Beryani Masala (60 g)",
+          "packing": "Pkt",
+          "remarks": "Shan",
+          "active": true
+        },
+        {
+          "sku": "ST-12-013",
+          "s_no": 13,
+          "product": "Achar Seasoning (60 g)",
+          "packing": "Pkt",
+          "remarks": "Shan",
+          "active": true
+        },
+        {
+          "sku": "ST-12-014",
+          "s_no": 14,
+          "product": "Garlic Powder (60 g)",
+          "packing": "Pkt",
+          "remarks": "Shan",
+          "active": true
+        },
+        {
+          "sku": "ST-12-015",
+          "s_no": 15,
+          "product": "Ginger Powder (100 g)",
+          "packing": "Pkt",
+          "remarks": "Everest",
+          "active": true
+        },
+        {
+          "sku": "ST-12-016",
+          "s_no": 16,
+          "product": "Yellow Chilli Powder (60 g)",
+          "packing": "Pkt",
+          "remarks": "Mumtaz",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "indian-snacks",
+      "name": "Indian Snacks",
+      "storage": "ambient",
+      "desc": "Papadam, namkeen, mixtures, murukku & tea-time savories.",
+      "source_csv": "13-Indian-Snacks-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-13-001",
+          "s_no": 1,
+          "product": "Papadam (140 g)",
+          "packing": "Pkt",
+          "remarks": "Spm",
+          "active": true
+        },
+        {
+          "sku": "ST-13-002",
+          "s_no": 2,
+          "product": "Papadam (70 g )",
+          "packing": "Pkt",
+          "remarks": "Majesty/Spm",
+          "active": true
+        },
+        {
+          "sku": "ST-13-003",
+          "s_no": 3,
+          "product": "Bombay Spicy Papadam (200 g)",
+          "packing": "Pkt",
+          "remarks": "Lijjat",
+          "active": true
+        },
+        {
+          "sku": "ST-13-004",
+          "s_no": 4,
+          "product": "Bombay Plain Papadam (200 g)",
+          "packing": "Pkt",
+          "remarks": "Lijjat",
+          "active": true
+        },
+        {
+          "sku": "ST-13-005",
+          "s_no": 5,
+          "product": "Papadam Chips (200 g)",
+          "packing": "Pkt",
+          "remarks": "Gemini/Mummy's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-006",
+          "s_no": 6,
+          "product": "Indian Rice Crackers (200 g)",
+          "packing": "Pkt",
+          "remarks": "Gemini/Mummy's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-007",
+          "s_no": 7,
+          "product": "Indian Onion Crackers (200 g)",
+          "packing": "Pkt",
+          "remarks": "Gemini/Mummy's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-008",
+          "s_no": 8,
+          "product": "Pani-puri (360 gm, 30 pcs/box)",
+          "packing": "Pkt",
+          "remarks": "Haldiram's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-009",
+          "s_no": 9,
+          "product": "Methri (200 g)",
+          "packing": "Pkt",
+          "remarks": "Haldiram's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-010",
+          "s_no": 10,
+          "product": "Bhujiya Sev (200 g)",
+          "packing": "Pkt",
+          "remarks": "Haldiram's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-011",
+          "s_no": 11,
+          "product": "Nuts Tasty (200 g)",
+          "packing": "Pkt",
+          "remarks": "Haldiram's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-012",
+          "s_no": 12,
+          "product": "Navaratan Mixture (200 g)",
+          "packing": "Pkt",
+          "remarks": "Haldiram's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-013",
+          "s_no": 13,
+          "product": "Ketha Mitta Mixture (200 g)",
+          "packing": "Pkt",
+          "remarks": "Haldiram's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-014",
+          "s_no": 14,
+          "product": "Moong Dhal Masala (200 g)",
+          "packing": "Pkt",
+          "remarks": "Haldiram's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-015",
+          "s_no": 15,
+          "product": "Star Crackers (500 g)",
+          "packing": "Pkt",
+          "remarks": "OS",
+          "active": true
+        },
+        {
+          "sku": "ST-13-016",
+          "s_no": 16,
+          "product": "Maxi Crackers (250 g)",
+          "packing": "Pkt",
+          "remarks": "Deli's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-017",
+          "s_no": 17,
+          "product": "Prawn Crackers (500 g)",
+          "packing": "Pkt",
+          "remarks": "Aloha",
+          "active": true
+        },
+        {
+          "sku": "ST-13-018",
+          "s_no": 18,
+          "product": "Vege Crackers (250 g)",
+          "packing": "Pkt",
+          "remarks": "Deli's",
+          "active": true
+        },
+        {
+          "sku": "ST-13-019",
+          "s_no": 19,
+          "product": "Papad Mini (200 g)",
+          "packing": "Pkt",
+          "remarks": "Git's",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "middle-east-products",
+      "name": "Middle-East Products",
+      "storage": "ambient",
+      "desc": "Tahini, summak, chilli paste, zatar & regional spices.",
+      "source_csv": "14-Middle-East-Products-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-14-001",
+          "s_no": 1,
+          "product": "Tahini-Arab (7 kg)",
+          "packing": "Tin",
+          "remarks": "Lebanese",
+          "active": true
+        },
+        {
+          "sku": "ST-14-002",
+          "s_no": 2,
+          "product": "Summak Powder",
+          "packing": "Kg",
+          "remarks": "Egypt",
+          "active": true
+        },
+        {
+          "sku": "ST-14-003",
+          "s_no": 3,
+          "product": "Arab Chilli Paste",
+          "packing": "Kg",
+          "remarks": "Lebanese",
+          "active": true
+        },
+        {
+          "sku": "ST-14-004",
+          "s_no": 4,
+          "product": "Zatar Green Powder",
+          "packing": "Kg",
+          "remarks": "Lebanese",
+          "active": true
+        },
+        {
+          "sku": "ST-14-005",
+          "s_no": 5,
+          "product": "Apricot Molasses (200 g)",
+          "packing": "Pkt",
+          "remarks": "Lebanese",
+          "active": true
+        },
+        {
+          "sku": "ST-14-006",
+          "s_no": 6,
+          "product": "Bulgur Arab White Wheat",
+          "packing": "Kg",
+          "remarks": "Abido Egypt",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "thai-products",
+      "name": "Thai Products",
+      "storage": "ambient",
+      "desc": "Curry powders, herbs, sauces, noodles & Thai essentials.",
+      "source_csv": "15-Thai-Products-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-15-001",
+          "s_no": 1,
+          "product": "Yellow Curry Powder (200 g)",
+          "packing": "Btl",
+          "remarks": "Three Rifle",
+          "active": true
+        },
+        {
+          "sku": "ST-15-002",
+          "s_no": 2,
+          "product": "Egg Plant Green",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-003",
+          "s_no": 3,
+          "product": "Sweet Basil Leaf",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-004",
+          "s_no": 4,
+          "product": "Hot Basil Leaf",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-005",
+          "s_no": 5,
+          "product": "Red/Green Curry Paste",
+          "packing": "Kg",
+          "remarks": "Nitaya",
+          "active": true
+        },
+        {
+          "sku": "ST-15-006",
+          "s_no": 6,
+          "product": "Red/Green Curry Paste",
+          "packing": "Kg",
+          "remarks": "Mae Prom",
+          "active": true
+        },
+        {
+          "sku": "ST-15-007",
+          "s_no": 7,
+          "product": "Thai Palm Sugar",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-008",
+          "s_no": 8,
+          "product": "Prawn/Crab/Fish Crackers (500 g)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-009",
+          "s_no": 9,
+          "product": "Viet Rice Paper (150 g)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-010",
+          "s_no": 10,
+          "product": "Thai Fish (Ikan Cantik)",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-011",
+          "s_no": 11,
+          "product": "Thai Tamarind Concentrate (300 g)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-012",
+          "s_no": 12,
+          "product": "Salted Fish In Oil (500 g)",
+          "packing": "Btl",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-013",
+          "s_no": 13,
+          "product": "Thai Belachan (500 g)",
+          "packing": "Tub",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-014",
+          "s_no": 14,
+          "product": "Masaman Curry Paste (1 kg)",
+          "packing": "Tub",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-015",
+          "s_no": 15,
+          "product": "Thai Green Pepper",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-016",
+          "s_no": 16,
+          "product": "Sweet Tamarind (500 g)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-017",
+          "s_no": 17,
+          "product": "Thai Chendol (1 kg)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-018",
+          "s_no": 18,
+          "product": "Thai Red Chilli Padi Dried",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-019",
+          "s_no": 19,
+          "product": "Thai Chilli Sauce (754 g)",
+          "packing": "Btl",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-020",
+          "s_no": 20,
+          "product": "Thai Glass Noodles (450 g)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-021",
+          "s_no": 21,
+          "product": "Thai Lime Juice (1 ltr)",
+          "packing": "Btl",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-022",
+          "s_no": 22,
+          "product": "Thai Chilli Powder/Flakes",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-023",
+          "s_no": 23,
+          "product": "Thai Sweet Basil",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-15-024",
+          "s_no": 24,
+          "product": "Thai Long Coriander",
+          "packing": "Kg",
+          "remarks": "",
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "miscellaneous",
+      "name": "Miscellaneous Products",
+      "storage": "ambient",
+      "desc": "Specialty kitchen provisions & everyday pantry essentials.",
+      "source_csv": "16-Miscellaneous-Products-2018-06-05.csv",
+      "items": [
+        {
+          "sku": "ST-16-001",
+          "s_no": 1,
+          "product": "Black Fungus (1 kg)",
+          "packing": "Pkt",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-16-002",
+          "s_no": 2,
+          "product": "Lemon Sauce",
+          "packing": "",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-16-003",
+          "s_no": 3,
+          "product": "Beetroot Sliced",
+          "packing": "",
+          "remarks": "",
+          "active": true
+        },
+        {
+          "sku": "ST-16-004",
+          "s_no": 4,
+          "product": "Black Raisins",
+          "packing": "",
+          "remarks": "",
+          "active": true
+        }
+      ]
+    }
+  ]
+}

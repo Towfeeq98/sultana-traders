@@ -1,169 +1,251 @@
-const CATEGORIES = [
-  { slug: "flour", name: "Flour", desc: "Atta, maida, rice flour & starches" },
-  { slug: "fresh-cooked-foods", name: "Fresh Cooked North/South Indian Foods", desc: "Ready gravies, batters & breads" },
-  { slug: "fresh-frozen-meats", name: "Fresh/Frozen Meats", desc: "Mutton, poultry, beef & portion cuts" },
-  { slug: "frozen-foods", name: "Frozen Foods", desc: "Samosas, parathas, vegetables & seafood" },
-  { slug: "heat-n-eat", name: "Heat-n-Eat Products", desc: "Retort pouches & ready meals" },
-  { slug: "indian-snacks", name: "Indian Snacks", desc: "Namkeen, mixtures & savories" },
-  { slug: "indian-brand-products", name: "Indian-Brand Products", desc: "Packaged goods from leading Indian labels" },
-  { slug: "lentils-and-pulses", name: "Lentils and Pulses", desc: "Dals, whole beans & chickpeas" },
-  { slug: "middle-east-products", name: "Middle-East Products", desc: "Tahini, couscous, dates & spices" },
-  { slug: "miscellaneous", name: "Miscellaneous Products", desc: "Kitchen & packaging essentials" },
-  { slug: "oil", name: "Oil", desc: "Mustard, sunflower, sesame oil & ghee" },
-  { slug: "rice", name: "Rice", desc: "Basmati, ponni, sonamasuri & jasmine" },
-  { slug: "spice-pastes", name: "Spice Pastes", desc: "Ginger-garlic, curry pastes & marinades" },
-  { slug: "spice-powders", name: "Spice Powders", desc: "Ground spices, masalas & seasonings" },
-  { slug: "syrups", name: "Syrups", desc: "Rose syrup & beverage concentrates" },
-  { slug: "thai-products", name: "Thai Products", desc: "Curry pastes, noodles, sauces & coconut cream" }
-];
+(() => {
+  "use strict";
 
-// Sample catalog items (replace with fetch('/api/products') once connected to Cloudflare D1)
-const PRODUCTS = [
-  { sku: "RICE-BAS-5KG", name: "Premium Basmati Rice", category: "rice", unit: "5kg bag", price: 18.50, storage: "ambient", stockQty: 42, reorderLevel: 10 },
-  { sku: "FLR-ATT-10KG", name: "Chakki Whole Wheat Atta", category: "flour", unit: "10kg bag", price: 16.00, storage: "ambient", stockQty: 8, reorderLevel: 12 },
-  { sku: "FRZ-PRTH-5P", name: "Frozen Flaky Paratha", category: "frozen-foods", unit: "Pack of 5", price: 5.50, storage: "frozen", stockQty: 30, reorderLevel: 10 },
-  { sku: "MEAT-MUT-1KG", name: "Mutton Cubes (Frozen)", category: "fresh-frozen-meats", unit: "1kg pack", price: 19.00, storage: "frozen", stockQty: 0, reorderLevel: 8 },
-  { sku: "FRSH-BAT-1KG", name: "Idli & Dosa Batter", category: "fresh-cooked-foods", unit: "1kg tub", price: 4.80, storage: "chilled", stockQty: 15, reorderLevel: 6 },
-  { sku: "OIL-SUN-2L", name: "Refined Sunflower Oil", category: "oil", unit: "2L bottle", price: 9.20, storage: "ambient", stockQty: 24, reorderLevel: 8 },
-  { sku: "SPC-GAR-500G", name: "Garam Masala Powder", category: "spice-powders", unit: "500g pack", price: 7.40, storage: "ambient", stockQty: 5, reorderLevel: 10 },
-  { sku: "THAI-CC-1L", name: "Thai Coconut Cream", category: "thai-products", unit: "1L carton", price: 4.90, storage: "ambient", stockQty: 18, reorderLevel: 6 }
-];
+  let allCategories = [];
+  let activeStorage = "all";
+  let searchQuery = "";
+  let selectedCategoryId = null;
 
-let selectedStorage = "all";
-let selectedCategory = null;
-let inStockOnly = false;
-let searchQuery = "";
-let cartCount = 0;
+  const categoriesGrid = document.getElementById("categoriesGrid");
+  const categoryCountText = document.getElementById("categoryCountText");
+  const productsDropdown = document.getElementById("productsDropdown");
+  const productsDropBtn = document.getElementById("productsDropBtn");
+  const searchInput = document.getElementById("searchInput");
+  const hamburgerBtn = document.getElementById("hamburgerBtn");
+  const mainNav = document.getElementById("mainNav");
+  const storagePills = document.querySelectorAll(".pill-group .pill[data-storage]");
 
-const categoriesGrid = document.getElementById("categoriesGrid");
-const productsGrid = document.getElementById("productsGrid");
-const filterSummary = document.getElementById("filterSummary");
-const cartCountEl = document.getElementById("cartCount");
+  // Slide-out drawer elements
+  const modalBackdrop = document.getElementById("categoryModal");
+  const modalClose = document.getElementById("modalClose");
+  const modalBadge = document.getElementById("modalBadge");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalDesc = document.getElementById("modalDesc");
+  const modalItems = document.getElementById("modalItems");
 
-function renderCategories() {
-  categoriesGrid.innerHTML = CATEGORIES.map((cat) => `
-    <div class="category-card ${selectedCategory === cat.slug ? "active" : ""}" data-slug="${cat.slug}">
-      <h3>${cat.name}</h3>
-      <p>${cat.desc}</p>
-    </div>
-  `).join("");
-
-  categoriesGrid.querySelectorAll(".category-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      const slug = card.dataset.slug;
-      selectedCategory = selectedCategory === slug ? null : slug;
-      renderCategories();
-      renderProducts();
-      document.getElementById("featured").scrollIntoView({ behavior: "smooth" });
-    });
-  });
-}
-
-function getStockStatus(item) {
-  if (item.stockQty <= 0) return { label: "Out of Stock", cls: "stock-out" };
-  if (item.stockQty <= item.reorderLevel) return { label: "Low Stock", cls: "stock-low" };
-  return { label: "In Stock", cls: "stock-in" };
-}
-
-function renderProducts() {
-  const filtered = PRODUCTS.filter((p) => {
-    if (selectedStorage !== "all" && p.storage !== selectedStorage) return false;
-    if (selectedCategory && p.category !== selectedCategory) return false;
-    if (inStockOnly && p.stockQty <= 0) return false;
-    if (searchQuery) {
-      const q = searchQuery.toLowerCase();
-      if (!p.name.toLowerCase().includes(q) && !p.sku.toLowerCase().includes(q)) return false;
-    }
-    return true;
-  });
-
-  filterSummary.textContent = `Showing ${filtered.length} item(s)` +
-    (selectedCategory ? ` in "${selectedCategory}"` : "") +
-    ` (ready to connect to Cloudflare D1).`;
-
-  if (filtered.length === 0) {
-    productsGrid.innerHTML = `<p>No matching products found. Try clearing your filters.</p>`;
-    return;
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
-  productsGrid.innerHTML = filtered.map((p) => {
-    const status = getStockStatus(p);
-    return `
-      <article class="product-card">
-        <div class="product-top">
-          <span class="badge badge-${p.storage}">${p.storage}</span>
-          <span class="${status.cls}">${status.label}</span>
-        </div>
-        <h3>${p.name}</h3>
-        <p style="font-size:0.85rem;color:#5a6a62;">${p.sku} · ${p.unit}</p>
-        <div class="product-price">$${p.price.toFixed(2)}</div>
-        <button
-          type="button"
-          class="btn-primary"
-          ${p.stockQty <= 0 ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""}
-          data-sku="${p.sku}"
-        >
-          ${p.stockQty <= 0 ? "Out of Stock" : "Add to Quote / Cart"}
-        </button>
-      </article>
-    `;
-  }).join("");
+  function getFilteredCategories() {
+    const q = searchQuery.trim().toLowerCase();
+    return allCategories.filter((cat) => {
+      const storageMatch =
+        activeStorage === "all" ||
+        String(cat.storage || "").toLowerCase() === activeStorage;
 
-  productsGrid.querySelectorAll("button[data-sku]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      cartCount += 1;
-      cartCountEl.textContent = String(cartCount);
+      if (!storageMatch) return false;
+      if (!q) return true;
+
+      const nameMatch = String(cat.name || "").toLowerCase().includes(q);
+      const descMatch = String(cat.desc || cat.description || "").toLowerCase().includes(q);
+      const itemMatch = Array.isArray(cat.items) && cat.items.some((item) =>
+        String(item.product || item.product_name || "").toLowerCase().includes(q) ||
+        String(item.sku || "").toLowerCase().includes(q) ||
+        String(item.remarks || "").toLowerCase().includes(q)
+      );
+      return nameMatch || descMatch || itemMatch;
+    });
+  }
+
+  function renderDropdown() {
+    if (!productsDropdown) return;
+    productsDropdown.innerHTML = allCategories
+      .map(
+        (cat) =>
+          `<button type="button" data-cat-id="${escapeHtml(cat.id)}">${escapeHtml(
+            String(cat.id).padStart(2, "0")
+          )}. ${escapeHtml(cat.name)}</button>`
+      )
+      .join("");
+
+    productsDropdown.querySelectorAll("button[data-cat-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.getAttribute("data-cat-id"));
+        productsDropdown.classList.remove("open");
+        if (productsDropBtn) productsDropBtn.setAttribute("aria-expanded", "false");
+        openDrawer(id);
+      });
+    });
+  }
+
+  function renderCategories() {
+    if (!categoriesGrid) return;
+    const filtered = getFilteredCategories();
+
+    if (categoryCountText) {
+      categoryCountText.textContent = filtered.length
+        ? `Showing ${filtered.length} of ${allCategories.length} categories. Select any category pill to open its full product details drawer.`
+        : "No categories or products match your current filter.";
+    }
+
+    if (!filtered.length) {
+      categoriesGrid.innerHTML = "";
+      return;
+    }
+
+    categoriesGrid.innerHTML = filtered
+      .map((cat) => {
+        const num = String(cat.id).padStart(2, "0");
+        const storage = String(cat.storage || "ambient").toLowerCase();
+        const isActive = cat.id === selectedCategoryId ? " active" : "";
+        return `
+          <button
+            type="button"
+            class="category-card category-pill${isActive}"
+            data-cat-id="${escapeHtml(cat.id)}"
+            aria-label="Open details for ${escapeHtml(cat.name)}"
+          >
+            <span class="category-top">
+              <span class="category-num">${escapeHtml(num)}</span>
+              <span class="badge badge-${escapeHtml(storage)}">${escapeHtml(storage)}</span>
+            </span>
+            <h3>${escapeHtml(cat.name)}</h3>
+          </button>
+        `;
+      })
+      .join("");
+
+    categoriesGrid.querySelectorAll("[data-cat-id]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const id = Number(pill.getAttribute("data-cat-id"));
+        openDrawer(id);
+      });
+    });
+  }
+
+  function openDrawer(categoryId) {
+    const cat = allCategories.find((c) => Number(c.id) === Number(categoryId));
+    if (!cat || !modalBackdrop) return;
+
+    selectedCategoryId = cat.id;
+    renderCategories();
+
+    const storage = String(cat.storage || "ambient").toLowerCase();
+    if (modalBadge) {
+      modalBadge.textContent = storage.toUpperCase();
+      modalBadge.className = `modal-badge badge-${storage}`;
+    }
+    if (modalTitle) {
+      modalTitle.textContent = `${String(cat.id).padStart(2, "0")}. ${cat.name}`;
+    }
+    if (modalDesc) {
+      modalDesc.textContent = cat.desc || cat.description || "";
+    }
+
+    if (modalItems) {
+      const items = Array.isArray(cat.items) ? cat.items : [];
+      if (!items.length) {
+        modalItems.innerHTML = `<div class="modal-item-row"><span>No products listed in this category yet.</span></div>`;
+      } else {
+        modalItems.innerHTML = items
+          .filter((item) => item.active !== false)
+          .map((item) => {
+            const name = item.product || item.product_name || "Unnamed item";
+            const meta = [item.packing, item.remarks].filter(Boolean).join(" · ");
+            return `
+              <div class="modal-item-row">
+                <div>
+                  <strong>${escapeHtml(name)}</strong>
+                  ${item.sku ? `<div style="font-size:0.76rem;color:var(--muted);">${escapeHtml(item.sku)}</div>` : ""}
+                </div>
+                <span style="font-size:0.82rem;color:var(--muted);white-space:nowrap;margin-left:0.75rem;">${escapeHtml(meta)}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    modalBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer() {
+    if (!modalBackdrop) return;
+    modalBackdrop.hidden = true;
+    document.body.style.overflow = "";
+    selectedCategoryId = null;
+    renderCategories();
+  }
+
+  // Event listeners
+  storagePills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      storagePills.forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeStorage = pill.getAttribute("data-storage") || "all";
+      renderCategories();
     });
   });
-}
 
-// Filters
-document.querySelectorAll(".pill").forEach((pill) => {
-  pill.addEventListener("click", () => {
-    document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
-    pill.classList.add("active");
-    selectedStorage = pill.dataset.storage;
-    renderProducts();
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value || "";
+      renderCategories();
+    });
+  }
+
+  if (productsDropBtn && productsDropdown) {
+    productsDropBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = productsDropdown.classList.toggle("open");
+      productsDropBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!productsDropdown.contains(e.target) && e.target !== productsDropBtn) {
+        productsDropdown.classList.remove("open");
+        productsDropBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  if (hamburgerBtn && mainNav) {
+    hamburgerBtn.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
+
+  if (modalClose) {
+    modalClose.addEventListener("click", closeDrawer);
+  }
+
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) {
+        closeDrawer();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modalBackdrop && !modalBackdrop.hidden) {
+      closeDrawer();
+    }
   });
-});
 
-document.getElementById("inStockOnly").addEventListener("change", (e) => {
-  inStockOnly = e.target.checked;
-  renderProducts();
-});
-
-document.getElementById("searchInput").addEventListener("input", (e) => {
-  searchQuery = e.target.value.trim();
-  renderProducts();
-});
-
-// Mobile menu
-document.getElementById("hamburgerBtn").addEventListener("click", () => {
-  document.getElementById("mainNav").classList.toggle("open");
-});
-
-// Portal Modal
-const portalModal = document.getElementById("portalModal");
-const openPortal = () => { portalModal.hidden = false; };
-const closePortal = () => { portalModal.hidden = true; };
-
-document.getElementById("portalBtn").addEventListener("click", openPortal);
-document.getElementById("heroPortalBtn").addEventListener("click", openPortal);
-document.getElementById("footerPortalLink").addEventListener("click", (e) => {
-  e.preventDefault();
-  openPortal();
-});
-document.getElementById("closeModalBtn").addEventListener("click", closePortal);
-portalModal.addEventListener("click", (e) => {
-  if (e.target === portalModal) closePortal();
-});
-
-document.getElementById("portalLoginForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const role = document.getElementById("loginRole").value;
-  document.getElementById("loginMessage").textContent =
-    `Demo mode: ready to authenticate as "${role}" via POST /api/auth/login.`;
-});
-
-renderCategories();
-renderProducts();
+  // Load catalog from products.json
+  fetch("products.json")
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then((data) => {
+      allCategories = Array.isArray(data.categories) ? data.categories : [];
+      renderDropdown();
+      renderCategories();
+    })
+    .catch((err) => {
+      console.error("Failed to load products.json:", err);
+      if (categoryCountText) {
+        categoryCountText.textContent = "Unable to load product catalog. Make sure products.json is in the same folder as index.html.";
+      }
+    });
+})();

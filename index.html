@@ -3,23 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sultana Traders — Wholesale &amp; Retail Grocery Supply | Singapore</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Sultana Traders — Wholesale &amp; Retail Provisions Since 1968 | Singapore</title>
+  <link rel="icon" type="image/png" href="images/stlogo_favicon.png" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Sticky Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="brand">
-        <span class="brand-mark">ST</span>
+      <a href="#home" class="brand">
+        <img src="images/ST Logo.gif" alt="Sultana Traders Logo" class="brand-logo" />
         <span class="brand-text">Sultana Traders</span>
       </a>
 
-      <nav class="main-nav" id="mainNav">
-        <a href="#hero">Home</a>
-        <a href="#categories">Products (16)</a>
-        <a href="#featured">Featured</a>
-        <a href="#contact">Contact &amp; Hours</a>
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-drop-btn" id="productsDropBtn" aria-expanded="false" aria-haspopup="true">
+            Our Products <span class="caret">▾</span>
+          </button>
+          <div class="dropdown-menu" id="productsDropdown" role="menu"></div>
+        </div>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -27,16 +33,10 @@
           type="search"
           id="searchInput"
           class="search-input"
-          placeholder="Search SKU or product..."
-          aria-label="Search SKU or product"
+          placeholder="Search category or item..."
+          aria-label="Search category or item"
         />
-        <button type="button" class="btn-outline" id="cartBtn">
-          Cart (<span id="cartCount">0</span>)
-        </button>
-        <button type="button" class="btn-primary" id="portalBtn">
-          Portal Login
-        </button>
-        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
           ☰
         </button>
       </div>
@@ -44,110 +44,139 @@
   </header>
 
   <main>
-    <!-- Hero Banner -->
-    <section id="hero" class="hero">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-overlay"></div>
       <div class="container hero-inner">
-        <h1>Singapore’s Trusted Hub for Wholesale &amp; Retail Grocery Supply</h1>
+        <span class="hero-badge">Established 1968 · Singapore</span>
+        <h1>Sultana Traders — Wholesale &amp; Retail Provisions Since 1968</h1>
         <p>
-          Supplying premium spices, rice, flour, fresh &amp; frozen meats, and specialty ethnic staples
-          across Indian, Middle-Eastern, and Thai culinary categories with cold-chain integrity.
+          Quality spices, rice, flour, oils, fresh &amp; frozen meats, and specialty staples
+          for homes, hotels, and clubs across Singapore.
         </p>
         <div class="hero-ctas">
-          <a href="#categories" class="btn-primary">Browse 16 Categories</a>
-          <button type="button" class="btn-secondary" id="heroPortalBtn">
-            Track an Order / Portal Login
-          </button>
+          <a href="#categories" class="btn-primary">Browse Our Products</a>
+          <a href="#about" class="btn-secondary">Our Story</a>
         </div>
       </div>
     </section>
 
-    <!-- Live Search & Filter Strip -->
-    <section class="filter-strip">
-      <div class="container filter-inner">
-        <div class="pill-group" role="group" aria-label="Storage Type Filter">
-          <button type="button" class="pill active" data-storage="all">All</button>
-          <button type="button" class="pill" data-storage="ambient">Ambient</button>
-          <button type="button" class="pill" data-storage="chilled">Chilled</button>
-          <button type="button" class="pill" data-storage="frozen">Frozen</button>
+    <!-- Heritage / About Us Section (Text Left, Picture Right) -->
+    <section id="about" class="section about-section">
+      <div class="container about-grid">
+        <div class="about-content">
+          <span class="section-eyebrow">About Us</span>
+          <h2>Over Five Decades of Trusted Provision Supply</h2>
+          <p class="about-lead">
+            From its humble beginnings in 1968 as a family operation in a shophouse in Tanjong Pagar Road,
+            Sultana Traders became a registered business in 1975.
+          </p>
+          <p>
+            We started off with supplying all kinds of ground and whole spices. Ground spices came in dry
+            and the then-popular paste forms.
+          </p>
+          <p>
+            As the customer base expanded, and our business with it, we also began to supply other
+            provisions, like rice, flour and oil, and meat, poultry and dairy products, in fresh and frozen forms.
+          </p>
+          <p>
+            We moved to the present location in Telok Blangah Rise in 1983, and has continued to enlarge
+            our offerings to meet the needs of our valued customers, ranging from the man-in-the-street
+            to major hotels and clubs.
+          </p>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-year">1968</span>
+              <span class="timeline-desc">Family operation in Tanjong Pagar Road</span>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">1975</span>
+              <span class="timeline-desc">Registered business supplying whole &amp; ground spices</span>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">1983</span>
+              <span class="timeline-desc">Moved to Telok Blangah Rise, expanding full provisions</span>
+            </div>
+          </div>
         </div>
-        <label class="stock-toggle">
-          <input type="checkbox" id="inStockOnly" />
-          <span>In Stock Only</span>
-        </label>
+
+        <div class="about-media">
+          <figure class="heritage-figure">
+            <img
+              src="images/Tanjong_Pagar.jpg"
+              alt="Part of Tanjong Pagar, taken in 2012"
+              class="heritage-img"
+            />
+            <figcaption>Part of Tanjong Pagar, taken in 2012</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- 16 Product Categories Grid -->
-    <section id="categories" class="section">
+    <!-- 16 Product Categories Section (Pills Layout with Slide-Out Details Drawer) -->
+    <section id="categories" class="section section-alt">
       <div class="container">
-        <div class="section-header">
-          <h2>Our 16 Product Categories</h2>
-          <p>Click any category to filter the featured catalog below.</p>
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Product Catalog</span>
+            <h2>Our 16 Product Categories</h2>
+            <p id="categoryCountText">Select any category pill to open its full product details drawer.</p>
+          </div>
+          <div class="header-controls">
+            <div class="pill-group" role="group" aria-label="Filter categories by storage type">
+              <button type="button" class="pill active" data-storage="all">All</button>
+              <button type="button" class="pill" data-storage="ambient">Ambient</button>
+              <button type="button" class="pill" data-storage="chilled">Chilled</button>
+              <button type="button" class="pill" data-storage="frozen">Frozen</button>
+            </div>
+            <button type="button" class="btn-primary edit-btn admin-only" data-admin-only="true" id="addCategoryBtn">
+              + Add Category
+            </button>
+          </div>
         </div>
-        <div class="categories-grid" id="categoriesGrid"></div>
+
+        <div id="categoriesGrid" class="categories-grid" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- Featured / Low-Stock Restock Highlights -->
-    <section id="featured" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <h2>Featured &amp; Live Stock Highlights</h2>
-          <p id="filterSummary">Showing all sample items (ready to connect to Cloudflare D1).</p>
-        </div>
-        <div class="products-grid" id="productsGrid"></div>
-      </div>
-    </section>
-
-    <!-- Trust & Business Strip -->
-    <section class="section trust-strip">
+    <!-- Trust Strip -->
+    <section class="section">
       <div class="container trust-grid">
         <div class="trust-card">
-          <h3>B2B Wholesale Supply</h3>
-          <p>Flexible bulk carton volumes and recurring restocking for restaurants and minimarts.</p>
+          <h3>Heritage &amp; Experience</h3>
+          <p>Serving Singapore kitchens, restaurants, hotels, and clubs with consistent quality since 1968.</p>
         </div>
         <div class="trust-card">
-          <h3>Cold-Chain Handling</h3>
-          <p>Dedicated ambient, chilled, and frozen zones for fresh cooked foods and meats.</p>
+          <h3>Full Cold-Chain Handling</h3>
+          <p>Dedicated ambient, chilled, and frozen storage to protect freshness across all 16 categories.</p>
         </div>
         <div class="trust-card">
-          <h3>24/7 Digital Tracking</h3>
-          <p>Track orders from Placed → Packing → Shipped → Out for Delivery → Delivered.</p>
+          <h3>Wholesale &amp; Retail Supply</h3>
+          <p>Flexible pack sizes and reliable delivery for both everyday households and commercial buyers.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Footer / Contact -->
   <footer id="contact" class="site-footer">
     <div class="container footer-grid">
       <div>
         <h4>Sultana Traders</h4>
-        <p>Blk 35 Telok Blangah Rise, #01-297<br />Singapore 090035</p>
+        <p>Wholesale &amp; Retail Provisions Since 1968</p>
+        <p class="footer-directions">Telok Blangah Rise, Singapore</p>
       </div>
       <div>
-        <h4>Contact</h4>
-        <p>
-          Tel: <a href="tel:62730394">62730394</a><br />
-          Fax: 62787473<br />
-          Email: <a href="mailto:sales@sultanatraders.com">sales@sultanatraders.com</a>
-        </p>
-      </div>
-      <div>
-        <h4>Operating Hours</h4>
-        <p>
-          Mon – Fri: 9:00 am – 6:00 pm<br />
-          Sat: 9:00 am – 1:00 pm<br />
-          Sun &amp; PH: Closed
-        </p>
+        <h4>Contact Us</h4>
+        <p>Email: <a href="mailto:sales@sultanatraders.com">sales@sultanatraders.com</a></p>
+        <p>Website: <a href="https://www.sultanatraders.com">www.sultanatraders.com</a></p>
       </div>
       <div>
         <h4>Quick Links</h4>
-        <ul class="footer-links">
-          <li><a href="#" id="footerPortalLink">Portal Login</a></li>
-          <li><a href="#featured">Live Stock Catalog</a></li>
-          <li><a href="#categories">16 Categories</a></li>
-        </ul>
+        <p><a href="#home">Home</a></p>
+        <p><a href="#about">About Us</a></p>
+        <p><a href="#categories">Product Categories</a></p>
       </div>
     </div>
     <div class="container footer-bottom">
@@ -155,33 +184,24 @@
     </div>
   </footer>
 
-  <!-- Portal Login Modal -->
-  <div class="modal-backdrop" id="portalModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="portalTitle">
-      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
-      <h3 id="portalTitle">Sultana Traders SCM Portal</h3>
-      <p class="modal-sub">Sign in as a Customer, Supplier, or Staff Admin.</p>
-      <form id="portalLoginForm">
-        <label>
-          Role
-          <select id="loginRole">
-            <option value="customer">Customer (Order Tracking &amp; Invoices)</option>
-            <option value="supplier">Supplier (Purchase Orders &amp; Lead Times)</option>
-            <option value="admin">Admin Staff (Inventory &amp; FEFO Batches)</option>
-          </select>
-        </label>
-        <label>
-          Email
-          <input type="email" id="loginEmail" required placeholder="you@company.com" />
-        </label>
-        <label>
-          Password
-          <input type="password" id="loginPassword" required placeholder="••••••••" />
-        </label>
-        <button type="submit" class="btn-primary btn-full">Sign In</button>
-      </form>
-      <p class="modal-note" id="loginMessage"></p>
-    </div>
+  <!-- Slide-Out Details Drawer (Opens When Clicking a Category Pill) -->
+  <div id="categoryModal" class="modal-backdrop" hidden>
+    <aside class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" id="modalClose" class="modal-close" aria-label="Close drawer">&times;</button>
+      <span id="modalBadge" class="modal-badge">Ambient</span>
+      <h3 id="modalTitle">Category Details</h3>
+      <p id="modalDesc" class="modal-desc"></p>
+      <div id="modalItems" class="modal-items"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary edit-btn admin-only" data-admin-only="true" id="editCategoryBtn">
+          Edit Category
+        </button>
+      </div>
+      <p class="modal-enquiry">
+        Need wholesale pricing or custom pack sizes?
+        <a href="mailto:sales@sultanatraders.com">Contact our team</a>.
+      </p>
+    </aside>
   </div>
 
   <script src="script.js"></script>
