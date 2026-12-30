@@ -249,14 +249,7 @@ body[data-role="admin"] [data-admin-only="true"] {
   display: flex;
   align-items: center;
   background-color: #f4efe4;
-  background-image:
-    linear-gradient(
-      to right,
-      rgba(244, 239, 228, 0.92) 0%,
-      rgba(244, 239, 228, 0.7) 35%,
-      rgba(244, 239, 228, 0) 60%
-    ),
-    url("images/hero.png?v=1");
+  background-image: url("images/hero.jpg?v=3");
   background-size: cover;
   background-position: center right;
   background-repeat: no-repeat;
