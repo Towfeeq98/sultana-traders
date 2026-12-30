@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sultana Traders — Wholesale &amp; Retail Provisions Since 1968 | Singapore</title>
   <link rel="icon" type="image/png" href="images/stlogo_favicon.png" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <!-- Sticky Header -->
@@ -126,106 +126,73 @@
           <div class="header-controls">
             <div class="pill-group" role="group" aria-label="Filter categories by storage type">
               <button type="button" class="pill active" data-storage="all">All</button>
-              <button type="button" class="pill" data-storage="AMB">Ambient (AMB)</button>
-              <button type="button" class="pill" data-storage="BRN">Branded (BRN)</button>
-              <button type="button" class="pill" data-storage="CHL">Chilled (CHL)</button>
-              <button type="button" class="pill" data-storage="FRZ">Frozen (FRZ)</button>
+              <button type="button" class="pill" data-storage="AMB">Ambient</button>
+              <button type="button" class="pill" data-storage="BRN">Branded</button>
+              <button type="button" class="pill" data-storage="CHL">Chilled</button>
+              <button type="button" class="pill" data-storage="FRZ">Frozen</button>
             </div>
-            <button type="button" class="btn-primary edit-btn admin-only" data-admin-only="true" id="addCategoryBtn">
-              + Add Category
-            </button>
           </div>
         </div>
 
-        <div class="catalog-layout">
-          <div id="categoriesGrid" class="categories-grid" aria-live="polite"></div>
-
-          <aside id="detailsCard" class="details-card" aria-live="polite">
+        <div class="catalog-split">
+          <div class="categories-grid" id="categoriesGrid"></div>
+          <div class="details-card" id="detailsCard">
             <div class="details-header">
-              <div class="details-title-group">
-                <span id="detailBadge" class="badge badge-frozen">FRZ</span>
-                <h3 id="detailTitle">Select a Category</h3>
+              <div>
+                <span class="storage-badge badge-ambient" id="detailBadge">Ambient</span>
+                <h3 id="detailTitle">Select a category</h3>
+                <p id="detailDesc"></p>
               </div>
-              <span id="detailItemCount" class="details-count">0 items</span>
+              <span class="item-count" id="detailItemCount">0 items</span>
             </div>
-            <p id="detailDesc" class="details-desc"></p>
-            <div class="details-actions">
-              <button type="button" class="btn-primary edit-btn admin-only" data-admin-only="true" id="editCategoryBtn">
-                Edit Category
-              </button>
-            </div>
-
-            <div class="details-table-wrap" role="region" aria-label="Category product details table" tabindex="0">
+            <div class="table-wrap">
               <table class="details-table">
                 <thead>
                   <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">SKU</th>
-                    <th scope="col">Category</th>
-                    <th scope="col">Product</th>
-                    <th scope="col">Brand</th>
-                    <th scope="col">Storage</th>
-                    <th scope="col">Packing</th>
-                    <th scope="col">Remarks</th>
+                    <th>#</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Product</th>
+                    <th>Brand</th>
+                    <th>Storage</th>
+                    <th>Packing</th>
+                    <th>Remarks</th>
                   </tr>
                 </thead>
                 <tbody id="detailTableBody"></tbody>
               </table>
             </div>
-
-            <p class="details-enquiry">
-              Need wholesale pricing or custom pack sizes?
-              <a href="mailto:sales@sultanatraders.com">Contact our team</a>.
-            </p>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Trust Strip -->
-    <section class="section">
-      <div class="container trust-grid">
-        <div class="trust-card">
-          <h3>Heritage &amp; Experience</h3>
-          <p>Serving Singapore kitchens, restaurants, hotels, and clubs with consistent quality since 1968.</p>
+    <!-- Contact & Location -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div>
+          <span class="section-eyebrow">Company Info</span>
+          <h2>Visit or Contact Sultana Traders</h2>
+          <p><strong>Address:</strong> Blk 35 Telok Blangah Rise, #01-297, Singapore 090035</p>
+          <p><strong>Tel:</strong> 62730394 &nbsp;|&nbsp; <strong>Fax:</strong> 62787473</p>
+          <p><strong>Email:</strong> <a href="mailto:sales@sultanatraders.com">sales@sultanatraders.com</a></p>
         </div>
-        <div class="trust-card">
-          <h3>Full Cold-Chain Handling</h3>
-          <p>Dedicated ambient, chilled, and frozen storage to protect freshness across all 16 categories.</p>
-        </div>
-        <div class="trust-card">
-          <h3>Wholesale &amp; Retail Supply</h3>
-          <p>Flexible pack sizes and reliable delivery for both everyday households and commercial buyers.</p>
+        <div>
+          <h3>Operating Hours</h3>
+          <p>Mon – Fri: 9:00 am – 6:00 pm</p>
+          <p>Sat: 9:00 am – 1:00 pm</p>
+          <p>Sun: Closed</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer / Contact -->
-  <footer id="contact" class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <h4>Sultana Traders</h4>
-        <p>Wholesale &amp; Retail Provisions Since 1968</p>
-        <p class="footer-directions">Telok Blangah Rise, Singapore</p>
-      </div>
-      <div>
-        <h4>Contact Us</h4>
-        <p>Email: <a href="mailto:sales@sultanatraders.com">sales@sultanatraders.com</a></p>
-        <p>Website: <a href="https://www.sultanatraders.com">www.sultanatraders.com</a></p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <p><a href="#home">Home</a></p>
-        <p><a href="#about">About Us</a></p>
-        <p><a href="#categories">Product Categories</a></p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 Sultana Traders. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Copyright &copy; 2026 Sultana Traders</p>
     </div>
   </footer>
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js"></script>
 </body>
 </html>
